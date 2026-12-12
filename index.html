@@ -89,6 +89,8 @@ ol{padding-left:20px;margin:6px 0}
   <label class="mute">Đoạn bắt đầu khoảng (phút:giây), để trống nếu không nhớ</label>
   <input id="secStart" placeholder="vd 1:05" inputmode="numeric">
   <div class="meter"><i id="mTake"></i></div>
+  <label class="mute">Âm lượng giọng khi nghe thử: <span id="volV">100%</span></label>
+  <input type="range" id="vol" min="0" max="300" step="10" value="100">
   <div class="row"><button id="bTake" class="main">Thu đoạn</button><button id="bAll">Nghe cả bài</button><button id="bStop">Dừng</button></div>
   <div id="takes"></div>
 </section>
@@ -323,6 +325,14 @@ $('bAll').onclick = () => { const k = takes.filter(t => t.keep); preview(k.lengt
 $('bStop').onclick = stopAll;
 
 // ---------- Nghe thử: video YouTube + giọng chồng lên ----------
+// tự nâng giọng cho to (chỉ khi nghe thử, file gửi VCL giữ nguyên bản gốc)
+function autoGain(pcm){
+  let pk = 0, s = 0, n = 0;
+  for (let i = 0; i < pcm.length; i += 4) { const a = Math.abs(pcm[i]); if (a > pk) pk = a; s += a*a; n++; }
+  const rms = Math.sqrt(s / (n||1)) || 1e-4;
+  return Math.max(1, Math.min(0.95 / (pk || 1e-4), 0.12 / rms, 40));
+}
+$('vol').oninput = e => { $('volV').textContent = e.target.value + '%'; playing.forEach(p => p.g && (p.g.gain.value = p.base * e.target.value / 100)); };
 function stopAll(){ playing.forEach(s => { try { s.stop(); } catch(e){} }); playing = []; if (player && player.pauseVideo) player.pauseVideo(); }
 async function preview(list){
   if (!list.length) return; stopAll(); await initAudio();
@@ -338,7 +348,10 @@ async function preview(list){
     const now = ctx.currentTime;
     for (const t of list) {
       const buf = ctx.createBuffer(1, t.pcm.length, t.sr); buf.copyToChannel(t.pcm, 0);
-      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination);
+      const s = ctx.createBufferSource(); s.buffer = buf;
+      if (t.ag == null) t.ag = autoGain(t.pcm);
+      const g = ctx.createGain(); s.base = t.ag; s.g = g; g.gain.value = t.ag * (+$('vol').value || 100) / 100;
+      s.connect(g); g.connect(ctx.destination);
       const at = now + (t.vid - cur) + t.adj / 1000;
       if (at >= now) s.start(at); else s.start(now, now - at);
       playing.push(s);
