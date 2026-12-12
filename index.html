@@ -75,8 +75,10 @@ ol{padding-left:20px;margin:6px 0}
     <li>Bấm bắt đầu, video sẽ chạy từ đầu. Hát hết bài, không cần hay.</li>
   </ol>
   <div class="meter"><i id="mRef"></i></div>
-  <div class="row"><button id="bRef" class="main">Bắt đầu thu bản mẫu</button></div>
+  <div class="row"><button id="bRef" class="main">Bắt đầu thu bản mẫu</button><button id="bRefPlay" class="hide">Nghe lại bản mẫu</button><button id="bRefStop" class="hide">Dừng</button></div>
   <p id="refInfo" class="mute"></p>
+  <div id="refAdjBox" class="hide"><label class="mute">Giọng sớm hay muộn so với beat: <span id="refAdjV">0 ms</span></label>
+  <input type="range" id="refAdj" min="-400" max="400" step="10" value="0"></div>
 </section>
 
 <section id="secTake" class="hide">
@@ -246,7 +248,7 @@ $('bRef').onclick = async () => {
   try { await initAudio(); } catch(e) { say('Không mở được mic. Hãy mở bằng Safari/Chrome và cho phép micro.'); return; }
   startRec('mRef');
   refSampler = sampler();
-  player.seekTo(0, true); player.playVideo();
+  stopAll(); player.seekTo(0, true); player.playVideo();
   $('bRef').textContent = 'Dừng bản mẫu'; $('refInfo').innerHTML = '<span class="rec">● Đang thu bản mẫu</span>';
 };
 let refSampler = null;
@@ -258,7 +260,12 @@ function finishRef(){
   ref = {...r, offset: off, feat: feat(r.pcm, r.sr)};
   $('refInfo').textContent = 'Xong bản mẫu (' + fmt(r.pcm.length / r.sr) + '). Giờ thu từng đoạn.';
   $('secTake').classList.remove('hide'); $('secSend').classList.remove('hide');
+  ['bRefPlay','bRefStop','refAdjBox'].forEach(i => $(i).classList.remove('hide'));
 }
+// nghe lại bản mẫu chạy trên video YouTube gốc
+$('bRefPlay').onclick = () => ref && preview([{pcm: ref.pcm, sr: ref.sr, vid: refToVid(0), adj: +$('refAdj').value}]);
+$('bRefStop').onclick = stopAll;
+$('refAdj').oninput = e => $('refAdjV').textContent = e.target.value + ' ms';
 // vị trí giây trong bản mẫu -> giây trên video
 const refToVid = sec => ref.start + sec - ref.offset;
 
