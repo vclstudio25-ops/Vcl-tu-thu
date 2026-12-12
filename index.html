@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCL Tự Thu</title>
+<style>
+:root{--bg:#0f0f12;--card:#1a1a20;--ink:#f2f2f5;--mute:#9a9aa6;--acc:#ff4a1c;--ok:#2ecc71;--line:#2a2a33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:28px;margin:8px 0 4px;line-height:1.1}
+h2{font-size:18px;margin:0 0 8px}
+p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+input,select{width:100%;font:16px system-ui;padding:11px;border-radius:10px;border:1px solid var(--line);background:#111116;color:var(--ink)}
+button{font:600 16px system-ui;min-height:44px;padding:10px 14px;border-radius:10px;border:0;background:#2b2b35;color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);color:#fff}
+button:disabled{opacity:.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+.vid{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000}
+.vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
+.res{display:grid;gap:8px;margin-top:10px}
+.res button{display:flex;gap:10px;text-align:left;align-items:center;background:#111116;font-weight:500}
+.res img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none}
+.take{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.take.ok{border-color:var(--ok)}
+.rec{color:var(--acc);font-weight:700}
+.meter{height:8px;background:#111;border-radius:4px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:var(--ok)}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;font-size:14px}
+.tabs button.on{background:var(--acc);color:#fff}
+input[type=range]{padding:0}
+.hide{display:none}
+ol{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>VCL Tự Thu</h1>
+<p class="mute">Thu giọng tại nhà bằng điện thoại, VCL Studios mix giúp bạn. Bản thử nghiệm.</p>
+
+<!-- MÁY B -->
+<section id="viewB" class="hide">
+  <h2>Máy B · Phát beat</h2>
+  <p>Đeo tai nghe (Bluetooth được), bấm phát và hát theo. Giọng thu ở máy A.</p>
+  <div class="vid"><div id="playerB"></div></div>
+</section>
+
+<div id="viewA">
+<section>
+  <h2>1. Thông tin</h2>
+  <div class="row"><input id="nm" placeholder="Tên của bạn"><input id="ph" placeholder="Số điện thoại / Zalo" inputmode="tel"></div>
+</section>
+
+<section>
+  <h2>2. Chọn bài</h2>
+  <div class="row"><input id="q" placeholder="Gõ tên bài, ví dụ: Ngày đầu tiên"><button id="bSearch" class="main" style="flex:0 0 auto">Tìm</button></div>
+  <p class="mute">Hoặc dán link YouTube vào ô trên rồi bấm Tìm.</p>
+  <div id="res" class="res"></div>
+  <div id="pick" class="hide">
+    <p><b id="songT"></b></p>
+    <div class="vid"><div id="player"></div></div>
+    <p class="mute">Máy B mở link này để phát beat: <a id="linkB" href="#" target="_blank"></a> <button id="bCopyB" style="min-height:32px;padding:4px 10px;font-size:13px">Copy</button></p>
+  </div>
+</section>
+
+<section id="secRef" class="hide">
+  <h2>3. Thu bản mẫu (1 máy)</h2>
+  <ol class="mute">
+    <li>Bật loa ngoài vừa đủ nghe, để điện thoại gần miệng khoảng 1 gang tay.</li>
+    <li>Bấm bắt đầu, video sẽ chạy từ đầu. Hát hết bài, không cần hay.</li>
+  </ol>
+  <div class="meter"><i id="mRef"></i></div>
+  <div class="row"><button id="bRef" class="main">Bắt đầu thu bản mẫu</button></div>
+  <p id="refInfo" class="mute"></p>
+</section>
+
+<section id="secTake" class="hide">
+  <h2>4. Thu từng đoạn</h2>
+  <div class="tabs"><button id="tab2" class="on">2 máy (Bluetooth)</button><button id="tab1">1 máy (tai nghe dây)</button></div>
+  <p id="hint2" class="mute">Máy B phát beat qua tai nghe. Máy này chỉ thu giọng. Bấm Thu trên máy này trước, rồi bấm phát trên máy B.</p>
+  <p id="hint1" class="mute hide">Cắm tai nghe dây. Video chạy trên máy này từ mốc bạn chọn.</p>
+  <label class="mute">Đoạn bắt đầu khoảng (phút:giây), để trống nếu không nhớ</label>
+  <input id="secStart" placeholder="vd 1:05" inputmode="numeric">
+  <div class="meter"><i id="mTake"></i></div>
+  <div class="row"><button id="bTake" class="main">Thu đoạn</button><button id="bAll">Nghe cả bài</button><button id="bStop">Dừng</button></div>
+  <div id="takes"></div>
+</section>
+
+<section id="secSend" class="hide">
+  <h2>5. Gửi cho VCL</h2>
+  <p class="mute">Gửi bản mẫu và các đoạn đã đánh dấu Giữ.</p>
+  <button id="bSend" class="main">Gửi</button>
+  <p id="sendInfo" class="mute"></p>
+</section>
+</div>
+<p class="mute" id="status"></p>
+</main>
+
+<script>
+{
+// ====== CẤU HÌNH: dán URL web app Apps Script vào đây ======
+const API_URL = '';
+// ===========================================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say = t => $('status').textContent = t;
+const fmt = s => { s = Math.max(0, s); return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
+const params = new URLSearchParams(location.search);
+
+let ytReady = false, player = null, playerB = null, vid = null, vtitle = '';
+let ctx = null, stream = null, proc = null, src = null, recBuf = null, recStart = 0, recOn = false;
+let ref = null; // {pcm, sr, offset, feat}
+let takes = [];
+let mode = 2;
+let playing = [];
+const session = new Date().toISOString().slice(0,16).replace(/[-:T]/g,'') + '-' + Math.random().toString(36).slice(2,6);
+
+// ---------- YouTube ----------
+window.onYouTubeIframeAPIReady = () => { ytReady = true; if (params.get('b')) mountB(params.get('b')); };
+const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+
+function mountB(id){
+  $('viewA').classList.add('hide'); $('viewB').classList.remove('hide');
+  playerB = new YT.Player('playerB', {videoId:id, playerVars:{playsinline:1, rel:0}});
+}
+if (params.get('b')) { $('viewA').classList.add('hide'); $('viewB').classList.remove('hide'); }
+
+function ytId(t){
+  const m = t.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null;
+}
+
+async function search(){
+  const q = $('q').value.trim(); if (!q) return;
+  const id = ytId(q);
+  if (id) return pick(id, 'Video YouTube');
+  if (!API_URL) { $('res').innerHTML = '<p class="mute">Chưa nối máy chủ tìm kiếm. Dán link YouTube để thử.</p>'; return; }
+  $('res').innerHTML = '<p class="mute">Đang tìm...</p>';
+  try {
+    const r = await fetch(API_URL + '?a=search&q=' + encodeURIComponent(q));
+    const j = await r.json();
+    $('res').innerHTML = (j.items||[]).map(it =>
+      `<button data-id="${esc(it.id)}" data-t="${esc(it.title)}"><img src="${esc(it.thumb)}" alt=""><span>${esc(it.title)}<br><span class="mute">${esc(it.channel)}</span></span></button>`).join('') || '<p class="mute">Không thấy bài phù hợp.</p>';
+  } catch(e) { $('res').innerHTML = '<p class="mute">Lỗi tìm kiếm, thử dán link YouTube.</p>'; }
+}
+$('bSearch').onclick = search;
+$('q').onkeydown = e => { if (e.key === 'Enter') search(); };
+$('res').onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.id, b.dataset.t); };
+
+function pick(id, title){
+  vid = id; vtitle = title; $('res').innerHTML = '';
+  $('pick').classList.remove('hide'); $('songT').textContent = title;
+  const u = location.origin + location.pathname + '?b=' + id;
+  $('linkB').href = u; $('linkB').textContent = u;
+  if (player) player.loadVideoById ? player.cueVideoById(id) : 0;
+  else player = new YT.Player('player', {videoId:id, playerVars:{playsinline:1, rel:0}});
+  ref = null; takes = []; renderTakes(); $('refInfo').textContent = '';
+  $('secRef').classList.remove('hide'); $('secTake').classList.add('hide'); $('secSend').classList.add('hide');
+}
+$('bCopyB').onclick = () => navigator.clipboard?.writeText($('linkB').href).then(() => say('Đã copy link máy B.'), () => {});
+
+// ---------- Audio ----------
+async function initAudio(){
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') await ctx.resume();
+  if (!stream) {
+    stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1}});
+    src = ctx.createMediaStreamSource(stream);
+    proc = ctx.createScriptProcessor(4096, 1, 1);
+    const mute = ctx.createGain(); mute.gain.value = 0;
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+    proc.onaudioprocess = e => {
+      if (!recOn) return;
+      const d = e.inputBuffer.getChannelData(0);
+      if (!recBuf.length) recStart = ctx.currentTime - d.length / ctx.sampleRate;
+      recBuf.push(new Float32Array(d));
+      let p = 0; for (let i = 0; i < d.length; i += 16) p = Math.max(p, Math.abs(d[i]));
+      const m = $(recTarget); if (m) m.style.width = Math.min(100, p * 140) + '%';
+    };
+  }
+}
+let recTarget = 'mRef';
+function startRec(target){ recTarget = target; recBuf = []; recOn = true; }
+function stopRec(){
+  recOn = false;
+  const n = recBuf.reduce((a,b) => a + b.length, 0), out = new Float32Array(n);
+  let o = 0; for (const b of recBuf) { out.set(b, o); o += b.length; }
+  $(recTarget).style.width = '0';
+  return {pcm: out, sr: ctx.sampleRate, start: recStart};
+}
+
+// ghi lại mốc (giờ máy, giờ video) để biết giọng nằm ở đâu trên video
+function sampler(){
+  const pts = []; let last = -1;
+  const t = setInterval(() => {
+    if (!player || player.getPlayerState() !== 1) return;
+    const v = player.getCurrentTime();
+    if (v > 0.3 && v !== last) pts.push(ctx.currentTime - v);
+    last = v;
+  }, 100);
+  return { stop(){ clearInterval(t); if (!pts.length) return null; pts.sort((a,b)=>a-b); return pts[pts.length>>1]; } };
+}
+
+// ---------- Đặc trưng để so khớp ----------
+function feat(pcm, sr){
+  const hop = Math.round(sr / 100), n = Math.floor(pcm.length / hop), e = new Float32Array(n);
+  let prev = 0;
+  for (let k = 0; k < n; k++) {
+    let s = 0;
+    for (let i = k*hop; i < (k+1)*hop; i++) { const y = pcm[i] - 0.97 * prev; prev = pcm[i]; s += y*y; }
+    e[k] = Math.log(1e-8 + s / hop);
+  }
+  const on = new Float32Array(n);
+  for (let k = 1; k < n; k++) on[k] = Math.max(0, e[k] - e[k-1]);
+  return [z(e), z(on)];
+}
+function z(a){
+  let m = 0; for (const x of a) m += x; m /= a.length || 1;
+  let v = 0; for (const x of a) v += (x-m)*(x-m); v = Math.sqrt(v / (a.length||1)) || 1;
+  return a.map(x => (x - m) / v);
+}
+// tìm vị trí đoạn thu (take) trong bản mẫu (ref), trả về giây trong bản mẫu
+function align(tf, rf, lo, hi){
+  const [te, to] = tf, [re, ro] = rf, M = te.length, N = re.length;
+  lo = Math.max(0, lo|0); hi = Math.min(N - Math.min(M, N), hi|0);
+  const sc = [];
+  for (let L = lo; L <= hi; L++) {
+    let s = 0; const m = Math.min(M, N - L);
+    for (let i = 0; i < m; i++) s += te[i]*re[L+i] + 2*to[i]*ro[L+i];
+    sc.push([s / m, L]);
+  }
+  if (!sc.length) return null;
+  sc.sort((a,b) => b[0]-a[0]);
+  const best = sc[0], second = sc.find(x => Math.abs(x[1] - best[1]) > 50);
+  return {sec: best[1] / 100, conf: second ? best[0] / Math.max(1e-6, second[0]) : 9};
+}
+
+// ---------- Bản mẫu ----------
+$('bRef').onclick = async () => {
+  if (recOn) return finishRef();
+  try { await initAudio(); } catch(e) { say('Không mở được mic. Hãy mở bằng Safari/Chrome và cho phép micro.'); return; }
+  startRec('mRef');
+  refSampler = sampler();
+  player.seekTo(0, true); player.playVideo();
+  $('bRef').textContent = 'Dừng bản mẫu'; $('refInfo').innerHTML = '<span class="rec">● Đang thu bản mẫu</span>';
+};
+let refSampler = null;
+function finishRef(){
+  player.pauseVideo();
+  const r = stopRec(), off = refSampler.stop();
+  $('bRef').textContent = 'Thu lại bản mẫu';
+  if (off == null) { $('refInfo').textContent = 'Video chưa chạy nên không lấy được mốc. Thu lại nhé.'; return; }
+  ref = {...r, offset: off, feat: feat(r.pcm, r.sr)};
+  $('refInfo').textContent = 'Xong bản mẫu (' + fmt(r.pcm.length / r.sr) + '). Giờ thu từng đoạn.';
+  $('secTake').classList.remove('hide'); $('secSend').classList.remove('hide');
+}
+// vị trí giây trong bản mẫu -> giây trên video
+const refToVid = sec => ref.start + sec - ref.offset;
+
+// ---------- Thu đoạn ----------
+$('tab2').onclick = () => setMode(2); $('tab1').onclick = () => setMode(1);
+function setMode(m){ mode = m; $('tab2').classList.toggle('on', m===2); $('tab1').classList.toggle('on', m===1); $('hint2').classList.toggle('hide', m!==2); $('hint1').classList.toggle('hide', m!==1); }
+
+let takeSampler = null;
+$('bTake').onclick = async () => {
+  if (recOn) return finishTake();
+  stopAll();
+  await initAudio(); startRec('mTake');
+  if (mode === 1) { takeSampler = sampler(); player.seekTo(parseT($('secStart').value) || 0, true); player.playVideo(); }
+  $('bTake').textContent = '■ Dừng thu'; say('● Đang thu đoạn');
+};
+function parseT(s){ const m = String(s).trim().match(/^(\d+)(?::(\d{1,2}))?$/); return m ? (m[2] ? +m[1]*60 + +m[2] : +m[1]) : null; }
+
+function finishTake(){
+  const r = stopRec(); $('bTake').textContent = 'Thu đoạn'; say('');
+  const t = {pcm: r.pcm, sr: r.sr, adj: 0, keep: false, n: takes.length + 1};
+  if (mode === 1) {
+    player.pauseVideo(); const off = takeSampler.stop();
+    if (off == null) { say('Video chưa chạy, thu lại nhé.'); return; }
+    t.vid = r.start - off; t.how = 'theo video'; t.conf = 9;
+  } else {
+    say('Đang dò vị trí...');
+    const hint = parseT($('secStart').value), tf = feat(r.pcm, r.sr);
+    let lo = 0, hi = 1e9;
+    if (hint != null) { const c = (hint - refToVid(0)) * 100; lo = c - 2500; hi = c + 2500; }
+    const a = align(tf, ref.feat, lo, hi);
+    if (!a) { say('Không dò được, thu lại nhé.'); return; }
+    t.vid = refToVid(a.sec); t.conf = a.conf; t.how = 'so với bản mẫu';
+    say('');
+  }
+  takes.push(t); renderTakes(); preview([t]);
+}
+
+function renderTakes(){
+  $('takes').innerHTML = takes.map((t,i) => `
+  <div class="take ${t.keep?'ok':''}">
+    <b>Đoạn ${t.n}</b> · từ ${fmt(t.vid)} · dài ${fmt(t.pcm.length/t.sr)} · ${t.how}${t.conf<1.1?' · <span class="rec">khớp chưa chắc, nghe kỹ</span>':''}
+    <div class="row" style="margin-top:6px"><button data-a="play" data-i="${i}">Nghe thử</button><button data-a="keep" data-i="${i}">${t.keep?'✓ Giữ':'Giữ'}</button><button data-a="del" data-i="${i}">Xóa</button></div>
+    <label class="mute">Giọng sớm hay muộn so với beat: <span id="adj${i}">${t.adj} ms</span></label>
+    <input type="range" min="-400" max="400" step="10" value="${t.adj}" data-i="${i}">
+  </div>`).join('');
+}
+$('takes').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const t = takes[b.dataset.i];
+  if (b.dataset.a === 'play') preview([t]);
+  if (b.dataset.a === 'keep') { t.keep = !t.keep; renderTakes(); }
+  if (b.dataset.a === 'del') { takes.splice(b.dataset.i, 1); renderTakes(); }
+};
+$('takes').oninput = e => { if (e.target.type === 'range') { const i = e.target.dataset.i; takes[i].adj = +e.target.value; $('adj'+i).textContent = e.target.value + ' ms'; } };
+$('bAll').onclick = () => { const k = takes.filter(t => t.keep); preview(k.length ? k : takes); };
+$('bStop').onclick = stopAll;
+
+// ---------- Nghe thử: video YouTube + giọng chồng lên ----------
+function stopAll(){ playing.forEach(s => { try { s.stop(); } catch(e){} }); playing = []; if (player && player.pauseVideo) player.pauseVideo(); }
+async function preview(list){
+  if (!list.length) return; stopAll(); await initAudio();
+  const v0 = Math.min(...list.map(t => t.vid)), from = Math.max(0, v0 - 1.5);
+  player.seekTo(from, true); player.playVideo(); say('Đang phát...');
+  let last = -1, tries = 0;
+  const w = setInterval(() => {
+    if (++tries > 150) { clearInterval(w); say('Video không chạy được.'); return; }
+    if (player.getPlayerState() !== 1) return;
+    const cur = player.getCurrentTime();
+    if (last < 0 || cur === last || cur < from - 0.5) { last = cur; return; }
+    clearInterval(w); say('');
+    const now = ctx.currentTime;
+    for (const t of list) {
+      const buf = ctx.createBuffer(1, t.pcm.length, t.sr); buf.copyToChannel(t.pcm, 0);
+      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination);
+      const at = now + (t.vid - cur) + t.adj / 1000;
+      if (at >= now) s.start(at); else s.start(now, now - at);
+      playing.push(s);
+    }
+  }, 30);
+}
+
+// ---------- Gửi ----------
+function wav(pcm, sr){
+  const b = new ArrayBuffer(44 + pcm.length*2), v = new DataView(b);
+  const w = (o,s) => { for (let i=0;i<s.length;i++) v.setUint8(o+i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + pcm.length*2, true); w(8,'WAVE'); w(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true);
+  v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,pcm.length*2,true);
+  for (let i=0;i<pcm.length;i++) v.setInt16(44+i*2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+  return new Blob([b], {type:'audio/wav'});
+}
+const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(blob); });
+async function post(obj){
+  const body = JSON.stringify(obj);
+  try { const r = await fetch(API_URL, {method:'POST', body}); return await r.json(); }
+  catch(e) { await fetch(API_URL, {method:'POST', body, mode:'no-cors'}); return {ok:true, blind:true}; }
+}
+$('bSend').onclick = async () => {
+  if (!API_URL) { $('sendInfo').textContent = 'Bản thử chưa nối Drive nên chưa gửi được.'; return; }
+  if (!$('nm').value.trim() || !$('ph').value.trim()) { $('sendInfo').textContent = 'Điền tên và số điện thoại ở bước 1 nhé.'; return; }
+  const keep = takes.filter(t => t.keep);
+  if (!keep.length) { $('sendInfo').textContent = 'Bấm Giữ ở ít nhất 1 đoạn.'; return; }
+  $('bSend').disabled = true;
+  const files = [{name:'00-ban-mau.wav', a:ref}, ...keep.map(t => ({name:'doan-' + String(t.n).padStart(2,'0') + '.wav', a:t}))];
+  try {
+    for (let i = 0; i < files.length; i++) {
+      $('sendInfo').textContent = 'Đang gửi ' + (i+1) + '/' + files.length + '...';
+      await post({kind:'file', session, name:files[i].name, b64: await b64(wav(files[i].a.pcm, files[i].a.sr))});
+    }
+    await post({kind:'meta', session, name:$('nm').value, phone:$('ph').value, videoId:vid, title:vtitle,
+      ref:{file:'00-ban-mau.wav', videoStartSec: refToVid(0)},
+      takes: keep.map(t => ({file:'doan-' + String(t.n).padStart(2,'0') + '.wav', videoStartSec: +(t.vid + t.adj/1000).toFixed(3), how:t.how, conf:+t.conf.toFixed(2)}))});
+    $('sendInfo').textContent = 'Đã gửi. VCL sẽ liên hệ bạn qua Zalo.';
+  } catch(e) { $('sendInfo').textContent = 'Gửi lỗi, kiểm tra mạng rồi bấm Gửi lại.'; }
+  $('bSend').disabled = false;
+};
+
+// cảnh báo trình duyệt trong app
+if (/FBAN|FBAV|Zalo|Instagram|Messenger/i.test(navigator.userAgent)) say('Bạn đang mở trong Zalo/Facebook, mic có thể bị chặn. Bấm ⋯ rồi chọn Mở bằng trình duyệt (Safari/Chrome).');
+}
+</script>
+</body>
+</html>
