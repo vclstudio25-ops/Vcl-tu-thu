@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VCL Studios · Khách hàng</title>
+<style>
+:root{--bg:#0f0f12;--card:#1a1a20;--ink:#f2f2f5;--mute:#9a9aa6;--acc:#ff4a1c;--ok:#2ecc71;--line:#2a2a33;--gold:#f5c451}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:12px 16px 80px}
+h1{font-size:26px;margin:10px 0 2px;line-height:1.15}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:14px 0 6px}
+p{margin:6px 0}
+a{color:var(--acc)}
+.mute{color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:680px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav button{flex:0 0 auto;font:600 14px system-ui;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.tab{display:none}.tab.on{display:block}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input[type=tel],input[type=text]{width:100%;font:16px system-ui;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111116;color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;color:var(--mute)}
+.chk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--acc)}
+button.main{width:100%;font:600 16px system-ui;min-height:48px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.main:disabled{opacity:.45}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:#ff8a70;font-size:14px;margin-top:10px;min-height:1em}
+.card{border-radius:18px;padding:18px;background:linear-gradient(135deg,#2a1a14,#1a1a20 60%);border:1px solid #5a3424}
+.card .rank{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.card .name{font-size:24px;font-weight:700;margin:2px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:rgba(0,0,0,.25);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+ul.ql{margin:6px 0;padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pk{border-bottom:1px solid var(--line);padding:12px 0}
+.pk:last-child{border-bottom:0}
+.pk .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.pk .t span{color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pk p{font-size:14px;color:var(--mute);margin:2px 0 0}
+.ph{aspect-ratio:16/9;border-radius:12px;background:#111116;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px;margin:8px 0}
+ol{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cta a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:600;min-height:46px;display:grid;place-items:center;border-radius:10px;background:#2b2b35;color:var(--ink)}
+.cta a.hot{background:var(--acc);color:#fff}
+.hide{display:none}
+</style>
+</head>
+<body>
+<nav><div class="in" role="tablist">
+  <button data-t="the" class="on">Thẻ thành viên</button>
+  <button data-t="gia">Bảng giá</button>
+  <button data-t="phong">Phòng thu</button>
+  <button data-t="huongdan">Hướng dẫn thu</button>
+  <button data-t="tuthu">Tự thu tại nhà</button>
+</div></nav>
+
+<main>
+<h1>VCL Studios</h1>
+<p class="mute">Phòng thu cho nghệ sĩ Hà Nội. Trang dành riêng cho khách của VCL.</p>
+
+<!-- ============ THẺ THÀNH VIÊN ============ -->
+<div class="tab on" id="t-the">
+  <section id="formBox">
+    <h2>Xem thẻ thành viên</h2>
+    <p class="mute">Nhập số điện thoại và rap name bạn đã đăng ký với VCL để xem hạng, điểm và tổng chi tiêu.</p>
+    <form id="f" autocomplete="on">
+      <label for="sdt">Số điện thoại</label>
+      <input id="sdt" type="tel" inputmode="tel" placeholder="Ví dụ 0912 345 678" autocomplete="tel" required>
+      <label for="ten">Rap name (nghệ danh)</label>
+      <input id="ten" type="text" placeholder="Gõ có dấu hay không dấu đều được" autocomplete="off" required>
+      <div class="chk">
+        <input id="dongY" type="checkbox">
+        <label for="dongY" style="margin:0;color:inherit">Tôi đồng ý cho VCL Studios dùng số điện thoại và rap name này chỉ để tra thẻ thành viên của tôi, theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân. VCL không lưu lại thông tin bạn nhập ở trang này.</label>
+      </div>
+      <button class="main" id="bXem" type="submit">Xem thẻ</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </section>
+
+  <div id="ketQua" class="hide">
+    <section class="card">
+      <div class="rank" id="kHang"></div>
+      <div class="name" id="kTen"></div>
+      <div class="mute" id="kSdt"></div>
+      <div class="stats">
+        <div class="stat"><b id="kTong"></b><span>Tổng chi tiêu</span></div>
+        <div class="stat"><b id="kDiem"></b><span>Điểm tích lũy</span></div>
+        <div class="stat"><b id="kThieu"></b><span>Còn thiếu để lên hạng</span></div>
+        <div class="stat"><b id="kGiu"></b><span>Giữ hạng đến</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>Quyền lợi của bạn</h2>
+      <ul class="ql" id="kQuyen"></ul>
+      <h3>Lần thu gần nhất</h3>
+      <table id="kLich"></table>
+      <p class="mute" id="kCapNhat"></p>
+      <p class="mute">Thấy chưa đúng? Nhắn VCL qua Messenger để được kiểm tra lại.</p>
+      <div class="cta"><a class="hot" href="https://m.me/Vclstudios25" target="_blank" rel="noopener">Đặt lịch thu</a><a href="#" id="bThoat">Tra số khác</a></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ BẢNG GIÁ ============ -->
+<div class="tab" id="t-gia">
+  <section>
+    <h2>Thu âm</h2>
+    <div id="gThu"></div>
+  </section>
+  <section>
+    <h2>Cưới và doanh nghiệp</h2>
+    <div id="gCuoi"></div>
+  </section>
+  <section>
+    <h2>Mixing, beat và thuê phòng</h2>
+    <div id="gKhac"></div>
+  </section>
+  <p class="mute">Giá cho 1 bài. Thành viên có hạng được giảm thêm theo quyền lợi trên thẻ. Thu nhiều bài, nhắn VCL để có giá tốt hơn.</p>
+  <div class="cta"><a class="hot" href="https://m.me/Vclstudios25" target="_blank" rel="noopener">Nhắn đặt lịch</a></div>
+</div>
+
+<!-- ============ PHÒNG THU ============ -->
+<div class="tab" id="t-phong">
+  <section>
+    <h2>Phòng thu VCL</h2>
+    <div class="ph">Ảnh phòng thu (đang cập nhật)</div>
+    <table>
+      <tr><td>Địa chỉ</td><td class="r">12A ngõ 88 Trần Duy Hưng, Hà Nội</td></tr>
+      <tr><td>Giờ mở cửa</td><td class="r">09:00 – 22:00 hằng ngày</td></tr>
+      <tr><td>Hotline / Zalo</td><td class="r"><a href="tel:0359887865">0359 887 865</a></td></tr>
+    </table>
+    <h3>Thiết bị</h3>
+    <p class="mute">Đang cập nhật danh sách mic, soundcard và phòng cách âm.</p>
+    <div class="ph">Video hậu trường (đang cập nhật)</div>
+  </section>
+</div>
+
+<!-- ============ HƯỚNG DẪN THU ============ -->
+<div class="tab" id="t-huongdan">
+  <section>
+    <h2>Trước buổi thu</h2>
+    <ol>
+      <li>Gửi beat (file WAV hoặc MP3 chất lượng cao) và lời bài qua Messenger trước buổi thu ít nhất 1 ngày.</li>
+      <li>Tập bài trước cho thuộc lời, đánh dấu đoạn muốn thu nhiều lớp (double, adlib).</li>
+      <li>Ngủ đủ, uống nước ấm, tránh đồ lạnh và đồ cay trước buổi thu.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Trong buổi thu</h2>
+    <ol>
+      <li>Đến sớm 10 phút để khởi động giọng. Giờ thu tính theo lịch đã đặt.</li>
+      <li>Thu từng đoạn, nghe lại cùng kỹ sư rồi mới qua đoạn tiếp.</li>
+      <li>Mang theo bình nước. Phòng có sẵn tai nghe.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Sau buổi thu</h2>
+    <ol>
+      <li>VCL gửi bản hoàn thiện qua Messenger, thời gian trả bài tùy gói (thường 3–5 ngày).</li>
+      <li>Góp ý sửa trong số lần sửa của gói. Thanh toán phần còn lại khi nhận bài.</li>
+    </ol>
+  </section>
+</div>
+
+<!-- ============ TỰ THU ============ -->
+<div class="tab" id="t-tuthu">
+  <section>
+    <h2>Tự thu tại nhà bằng điện thoại</h2>
+    <p>Chưa tiện đến phòng thu? Thu giọng ở nhà bằng điện thoại, gửi cho VCL mix giúp bạn. Bản thử nghiệm.</p>
+    <div class="cta"><a class="hot" href="../" target="_blank" rel="noopener">Mở VCL Tự Thu</a></div>
+  </section>
+</div>
+</main>
+
+<script>
+// Dán URL web app Apps Script (dạng https://script.google.com/macros/s/.../exec) vào đây.
+const API_URL = '';
+
+/* ---------- Tabs ---------- */
+const tabs = document.querySelectorAll('nav button');
+function moTab(t){
+  tabs.forEach(b=>b.classList.toggle('on', b.dataset.t===t));
+  document.querySelectorAll('.tab').forEach(d=>d.classList.toggle('on', d.id==='t-'+t));
+  if (location.hash!=='#'+t) history.replaceState(null,'','#'+t);
+  window.scrollTo({top:0});
+}
+tabs.forEach(b=>b.onclick=()=>moTab(b.dataset.t));
+if (location.hash && document.getElementById('t-'+location.hash.slice(1))) moTab(location.hash.slice(1));
+
+/* ---------- Bảng giá ---------- */
+const MO_TA = {
+  cover:'60 phút · 1 clip ngắn · sửa 1 lần', demo:'60 phút · thu demo nhanh',
+  tieuchuan:'90 phút · 2 video viral · sửa 2 lần', phathanh:'120 phút · chỉnh phô thủ công · sửa 3 lần',
+  premium:'2 buổi × 120 phút · trọn gói phát hành', rawvocal:'60 phút · nhận file giọng thô',
+  thuephong:'60 phút · tự vận hành phòng', mixing:'Gửi file online · trả bài 3–5 ngày',
+  beatcover:'Làm lại beat theo bài gốc · sửa 3 lần', beatoriginal:'Beat sáng tác riêng · sửa 3 lần',
+  loihen:'30 phút · giọng làm mượt', doita:'90 phút · kỹ sư kèm hát · video 4K hậu trường',
+  kyniem:'120 phút · chỉnh giọng thủ công · ảnh bìa riêng', trondoi:'180 phút · video lời + clip đôi · nhạc nền hát live ở tiệc'
+};
+const GIA_MAC_DINH = [
+  ['Gói thu Cover','cover','Thu âm','399.000'],['Gói thu Demo','demo','Thu âm','399.000'],
+  ['Gói Tiêu chuẩn','tieuchuan','Thu âm','849.000'],['Gói Phát hành','phathanh','Thu âm','1.449.000'],
+  ['Gói Premium','premium','Thu âm','2.999.000'],['Thu Raw vocal','rawvocal','Thu âm','299.000'],
+  ['Thuê phòng thu','thuephong','Thuê phòng','199.000'],['Mixing Online','mixing','Mixing online','899.000'],
+  ['Beat Cover','beatcover','Làm beat','1.999.000'],['Beat Original','beatoriginal','Làm beat','2.999.000'],
+  ['Gói Lời Hẹn (cưới / DN)','loihen','Thu âm','399.000'],['Gói Đôi Ta (cưới / DN)','doita','Thu âm','849.000'],
+  ['Gói Kỷ Niệm (cưới / DN)','kyniem','Thu âm','1.449.000'],['Gói Trọn Đời (cưới / DN)','trondoi','Thu âm','2.999.000']
+].map(r=>({ten:r[0],ma:r[1],nhom:r[2],gia:r[3]}));
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function veGia(ds){
+  const box={gThu:'',gCuoi:'',gKhac:''};
+  ds.forEach(g=>{
+    const cuoi=/cưới|DN\)/i.test(g.ten);
+    const k = cuoi?'gCuoi':(g.nhom==='Thu âm'?'gThu':'gKhac');
+    box[k]+=`<div class="pk"><div class="t">${esc(g.ten.replace(/\s*\(cưới \/ DN\)/,''))}<span>${esc(g.gia)}đ</span></div>${MO_TA[g.ma]?`<p>${esc(MO_TA[g.ma])}</p>`:''}</div>`;
+  });
+  for (const k in box) document.getElementById(k).innerHTML = box[k] || '<p class="mute">Đang cập nhật.</p>';
+}
+veGia(GIA_MAC_DINH);
+if (API_URL) fetch(API_URL+'?a=gia').then(r=>r.json()).then(j=>{ if(j.ok&&j.goi&&j.goi.length) veGia(j.goi) }).catch(()=>{});
+
+/* ---------- Thẻ thành viên ---------- */
+const $=id=>document.getElementById(id);
+$('f').onsubmit = async e=>{
+  e.preventDefault();
+  $('err').textContent='';
+  const sdt=$('sdt').value.trim(), ten=$('ten').value.trim();
+  if(!sdt||!ten){$('err').textContent='Bạn điền đủ số điện thoại và rap name nhé.';return}
+  if(!$('dongY').checked){$('err').textContent='Bạn cần tích ô đồng ý để tra thẻ.';return}
+  if(!API_URL){$('err').textContent='Trang đang được cài đặt, bạn quay lại sau nhé.';return}
+  $('bXem').disabled=true; $('bXem').textContent='Đang tra…';
+  try{
+    const r = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sdt,ten,dongY:true})});
+    const j = await r.json();
+    if(!j.ok){$('err').textContent=j.msg||'Không tìm thấy thẻ.';return}
+    hienThe(j.the);
+  }catch(x){$('err').textContent='Mạng chập chờn, bạn thử lại nhé.'}
+  finally{$('bXem').disabled=false; $('bXem').textContent='Xem thẻ'}
+};
+function hienThe(t){
+  $('kHang').textContent=t.hang||'Thành viên';
+  $('kTen').textContent=t.ten||'';
+  $('kSdt').textContent=t.sdt||'';
+  $('kTong').textContent=t.tongChi||'0 đ';
+  $('kDiem').textContent=(Number(t.diem)||0).toLocaleString('vi-VN');
+  $('kThieu').textContent=t.conThieu||'—';
+  $('kGiu').textContent=t.giuHang||'—';
+  const ql=String(t.quyenLoi||'').split('\n').map(s=>s.replace(/^\s*-\s*/,'').trim()).filter(Boolean);
+  $('kQuyen').innerHTML = ql.length? ql.map(s=>`<li>${esc(s)}</li>`).join('') : '<li>Thu 1 buổi để mở quyền lợi theo hạng.</li>';
+  $('kLich').innerHTML = (t.lich&&t.lich.length)? t.lich.map(l=>`<tr><td>${esc(l.goi)}</td><td class="r">${esc(l.ngay)}</td></tr>`).join('') : '<tr><td class="mute">Chưa có lần thu nào được ghi.</td></tr>';
+  $('kCapNhat').textContent = t.capNhat? 'Số liệu cập nhật lúc '+t.capNhat+'. Buổi thu mới sẽ hiện từ hôm sau.' : '';
+  $('formBox').classList.add('hide'); $('ketQua').classList.remove('hide');
+  $('sdt').value=''; $('ten').value='';
+}
+$('bThoat').onclick=e=>{e.preventDefault();$('ketQua').classList.add('hide');$('formBox').classList.remove('hide');$('dongY').checked=false};
+</script>
+</body>
+</html>
