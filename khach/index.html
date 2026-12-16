@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>VCL Studios · Thẻ thành viên</title>
 <style>
-:root{--bg:#0d0d10;--card:#17171c;--ink:#f3f3f6;--mute:#9b9ba8;--acc:#ff4a1c;--line:#2a2a33;--gold:#f5c451}
+:root{--bg:#2b2b34;--card:#383843;--in:#30303a;--ink:#ffffff;--mute:#c9c9d4;--acc:#ff5a26;--line:#4c4c59;--gold:#f7c95a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:14px 16px 90px}
@@ -14,16 +14,16 @@ h1{font-size:24px;margin:6px 0 2px;line-height:1.15}
 h2{font-size:19px;margin:0 0 10px}
 p{margin:6px 0}
 .mute{color:var(--mute);font-size:14px}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.brand b{font:800 15px system-ui;letter-spacing:.14em}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin-bottom:6px}
+.brand b{font:800 15px system-ui;letter-spacing:.14em;white-space:nowrap}
 .brand span{font-size:13px;color:var(--mute)}
 section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
 label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
-input[type=tel],input[type=text]{width:100%;font:16px system-ui;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f0f13;color:var(--ink)}
+input[type=tel],input[type=text]{width:100%;font:16px system-ui;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--ink)}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13.5px;color:var(--mute)}
 .chk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--acc)}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;font:600 16px system-ui;min-height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
-.btn.alt{background:#26262e;color:var(--ink)}
+.btn.alt{background:#4a4a57;color:var(--ink)}
 .btn:disabled{opacity:.45}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .err{color:#ff8a70;font-size:14px;margin-top:10px;min-height:1em}
@@ -47,18 +47,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .t-chimung{--bgc:linear-gradient(135deg,#9fb6cf,#3d5370 55%,#7d93ad)}
 .t-bangdinh{--bgc:linear-gradient(135deg,#1b1b1b,#000 50%,#2a2312)}
 .t-bangdinh .tier{background:linear-gradient(90deg,#f8e08e,#c99a2e,#fff1b8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fan{position:relative;height:250px;margin:4px 0 8px}
-.fan .vcard{position:absolute;left:50%;width:min(330px,84%);transform-origin:50% 120%}
+.fan{position:relative;height:calc(min(320px,74vw) / 1.586 + 70px);margin:8px 0 14px}
+.fan .vcard{position:absolute;top:18px;left:50%;width:min(320px,74vw);transform-origin:50% 120%}
 .fan .vcard:nth-child(1){transform:translateX(-50%) rotate(-9deg) translateY(6px)}
 .fan .vcard:nth-child(2){transform:translateX(-50%)}
 .fan .vcard:nth-child(3){transform:translateX(-50%) rotate(9deg) translateY(6px)}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.tiers div{background:#0f0f13;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.tiers div{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .tiers b{display:block;font-size:15px}
 .tiers span{display:block;font-size:12.5px;color:var(--mute)}
 .tiers em{display:block;font-style:normal;font-weight:700;color:var(--gold);font-size:18px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.stat{background:#0f0f13;border-radius:12px;padding:10px 12px}
+.stat{background:var(--in);border-radius:12px;padding:10px 12px}
 .stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mute)}
 ul.ql{margin:6px 0;padding-left:18px}
@@ -69,11 +69,11 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px;margin-top:12px}
 
 /* Bảng giá */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
-.chips button{flex:0 0 auto;font:600 14px system-ui;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#0f0f13;color:var(--mute);cursor:pointer}
+.chips button{flex:0 0 auto;font:600 14px system-ui;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--in);color:var(--mute);cursor:pointer}
 .chips button.on{background:var(--ink);border-color:var(--ink);color:#111}
-.banner{border-radius:14px;padding:12px 14px;margin:6px 0 8px;background:linear-gradient(120deg,#2a160e,#17171c);border:1px solid #5a3424;font-size:15px}
+.banner{border-radius:14px;padding:12px 14px;margin:6px 0 8px;background:linear-gradient(120deg,#5a3320,#3a3a45);border:1px solid #7a4a30;font-size:15px}
 .banner b{color:var(--gold)}
-.pk{display:block;width:100%;text-decoration:none;color:inherit;border-radius:16px;padding:16px;margin:10px 0;background:linear-gradient(160deg,#1f1f26,#141419);border:1px solid var(--line);position:relative}
+.pk{display:block;width:100%;text-decoration:none;color:inherit;border-radius:16px;padding:16px;margin:10px 0;background:linear-gradient(160deg,#41414d,#363641);border:1px solid var(--line);position:relative}
 .pk:active{transform:scale(.99)}
 .pk .nm{font:700 18px system-ui;padding-right:64px}
 .pk .ds{font-size:14px;color:var(--mute);margin:2px 0 10px}
@@ -81,13 +81,15 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px;margin-top:12px}
 .pk .now{font:800 24px system-ui;color:var(--acc);font-variant-numeric:tabular-nums}
 .pk .old{color:var(--mute);text-decoration:line-through;font-variant-numeric:tabular-nums}
 .pk .tag{position:absolute;top:14px;right:14px;font:700 12px system-ui;padding:4px 8px;border-radius:999px;background:var(--gold);color:#1a1200}
-.pk .go{display:inline-flex;margin-top:10px;font:600 14px system-ui;opacity:.85}
+.qua{margin-top:12px;border-radius:14px;padding:12px 14px;background:linear-gradient(120deg,#6b4a12,#3a3a45);border:1px solid #9a7426;font-size:15px}
+.qua b{color:var(--gold)}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 4px}
 .foot{margin-top:18px}
 </style>
 </head>
 <body>
 <main>
-<div class="brand"><b>VCL STUDIOS</b><span>Phòng thu cho nghệ sĩ Hà Nội</span></div>
+<div class="brand"><b>VCL STUDIOS</b><span>Phòng thu âm chuyên nghiệp tại Hà Nội</span></div>
 
 <!-- ============ CHƯA TRA THẺ ============ -->
 <div id="vTruoc">
@@ -127,6 +129,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px;margin-top:12px}
     <div class="chip"></div>
     <div><div class="who" id="aTen"></div><div class="meta"><span id="aSdt"></span><span id="aGiu"></span></div></div>
   </div>
+  <div class="qua hide" id="kQua"></div>
   <p class="mute" id="kHangDai" style="margin-top:10px"></p>
   <div class="stats">
     <div class="stat"><b id="kTong"></b><span>Tổng chi tiêu</span></div>
@@ -144,10 +147,11 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px;margin-top:12px}
 <div id="vGia" class="hide">
   <h2 style="margin-top:22px" id="giaTieuDe">Bảng giá dành cho bạn</h2>
   <div class="chips" id="chips"></div>
+  <p class="hint">Bấm vào gói để nhắn VCL đặt lịch ngay.</p>
   <div class="banner hide" id="giamBanner"></div>
   <div id="dsGoi"></div>
   <div class="foot">
-    <p class="mute">Bấm vào gói để nhắn VCL đặt lịch ngay. Giá cho 1 bài.</p>
+    <p class="mute">Giá cho 1 bài.</p>
     <a class="btn alt" id="bTuVan" href="https://m.me/Vclstudios25" target="_blank" rel="noopener">Cần tư vấn thêm? Nhắn VCL</a>
   </div>
 </div>
@@ -159,14 +163,14 @@ const PAGE = 'https://m.me/Vclstudios25';
 
 /* Nhóm gói. giam:true = được giảm theo hạng thẻ (dịch vụ thu âm, tab Danh mục mục 5). Cưới/DN và beat không giảm. */
 const NHOM = [
-  {id:'canhan', ten:'Thu âm dự án cá nhân', ma:['cover','demo','tieuchuan','phathanh','premium','rawvocal'], giam:true},
+  {id:'canhan', ten:'Thu âm dự án cá nhân', ma:['coverdemo','tieuchuan','phathanh','premium'], giam:true},
   {id:'cuoi',   ten:'Thu âm đám cưới',      ma:['loihen','doita','kyniem','trondoi'], giam:false},
   {id:'dn',     ten:'Thu âm doanh nghiệp',  ma:['loihen','doita','kyniem','trondoi'], giam:false},
   {id:'beat',   ten:'Làm beat',             ma:['beatcover','beatoriginal'], giam:false},
-  {id:'phong',  ten:'Dịch vụ phòng thu',    ma:['thuephong','mixing'], giam:true}
+  {id:'phong',  ten:'Dịch vụ phòng thu',    ma:['rawvocal','thuephong','mixing'], giam:true}
 ];
 const MO_TA = {
-  cover:'60 phút · tặng 1 clip ngắn · sửa 1 lần', demo:'60 phút · thu demo nhanh, tặng 1 clip ngắn',
+  coverdemo:'60 phút · thu cover hoặc demo · tặng 1 clip ngắn · sửa 1 lần',
   tieuchuan:'90 phút · tặng 2 video viral · sửa 2 lần', phathanh:'120 phút · chỉnh phô thủ công · sửa 3 lần',
   premium:'2 buổi × 120 phút · trọn gói phát hành', rawvocal:'60 phút · có kỹ sư bấm · nhận file giọng thô',
   thuephong:'60 phút · tự vận hành phòng', mixing:'Gửi file online · trả bài 3–5 ngày · sửa 3 lần',
@@ -174,9 +178,16 @@ const MO_TA = {
   loihen:'30 phút · giọng làm mượt', doita:'90 phút · kỹ sư kèm hát · video 4K hậu trường',
   kyniem:'120 phút · chỉnh giọng thủ công · ảnh bìa riêng', trondoi:'180 phút · video lời + clip đôi · nhạc nền hát live ở tiệc'
 };
+/* Gói doanh nghiệp: cùng gói với cưới nhưng tên và mô tả riêng */
+const DN = {
+  loihen:['Gói Giới Thiệu','30 phút · lời chào, jingle ngắn · giọng làm mượt'],
+  doita:['Gói Đồng Đội','90 phút · bài hát tập thể · kỹ sư kèm hát · video 4K hậu trường'],
+  kyniem:['Gói Thương Hiệu','120 phút · bài hát thương hiệu · chỉnh giọng thủ công · ảnh bìa riêng'],
+  trondoi:['Gói Sự Kiện','180 phút · video lời + clip · nhạc nền hát live tại sự kiện']
+};
 /* Giá dự phòng; giá thật lấy từ tab Gói dịch vụ qua Apps Script */
 const GIA = {
-  cover:['Gói thu Cover',399000], demo:['Gói thu Demo',399000], tieuchuan:['Gói Tiêu chuẩn',849000],
+  coverdemo:['Gói thu Cover / Demo',399000], tieuchuan:['Gói Tiêu chuẩn',849000],
   phathanh:['Gói Phát hành',1449000], premium:['Gói Premium',2999000], rawvocal:['Thu Raw vocal',299000],
   thuephong:['Thuê phòng thu',199000], mixing:['Mixing Online',899000], beatcover:['Beat Cover',1999000],
   beatoriginal:['Beat Original',2999000], loihen:['Gói Lời Hẹn',399000], doita:['Gói Đôi Ta',849000],
@@ -186,6 +197,7 @@ let THE=null, nhomDangMo=null;
 fetch(API_URL+'?a=gia').then(r=>r.json()).then(j=>{
   if(!j.ok||!j.goi) return;
   j.goi.forEach(g=>{ const n=Number(String(g.gia).replace(/\D/g,'')); if(g.ma&&n) GIA[g.ma]=[g.ten.replace(/\s*\(cưới \/ DN\)/,''),n]; });
+  if(GIA.cover) GIA.coverdemo=['Gói thu Cover / Demo',GIA.cover[1]];
   if(nhomDangMo) veGia(nhomDangMo);
 }).catch(()=>{});
 
@@ -211,15 +223,18 @@ function veGia(id){
     bn.classList.remove('hide');
   } else bn.classList.add('hide');
   $('dsGoi').innerHTML = nh.ma.map(ma=>{
-    const [ten,gia]=GIA[ma]||[ma,0]; if(!gia) return '';
+    let [ten,gia]=GIA[ma]||[ma,0]; if(!gia) return '';
+    let moTa = MO_TA[ma]||'';
+    if(nh.id==='dn' && DN[ma]){ ten=DN[ma][0]; moTa=DN[ma][1]; }
     const moi = pct ? Math.round(gia*(100-pct)/100/1000)*1000 : gia;
     const ai = THE ? ` (${THE.ten}, hạng ${THE.hangAD})` : '';
-    const msg = `Mình muốn đặt ${ten} – ${nh.ten}, ${pct?`giá thẻ ${tien(moi)} (đã giảm ${pct}%)`:`giá ${tien(gia)}`}${ai}. VCL xếp lịch giúp mình nhé!`;
+    const goc = nh.id==='dn' && DN[ma] ? ` (gói ${GIA[ma][0]})` : '';
+    const msg = `Mình muốn đặt ${ten}${goc} – ${nh.ten}, ${pct?`giá thẻ ${tien(moi)} (đã giảm ${pct}%)`:`giá ${tien(gia)}`}${ai}. VCL xếp lịch giúp mình nhé!`;
     return `<a class="pk" href="${PAGE}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">
       ${pct?`<span class="tag">-${pct}%</span>`:''}
-      <div class="nm">${esc(ten)}</div><div class="ds">${esc(MO_TA[ma]||'')}</div>
+      <div class="nm">${esc(ten)}</div><div class="ds">${esc(moTa)}</div>
       <div class="pr"><span class="now">${tien(moi)}</span>${pct?`<span class="old">${tien(gia)}</span>`:''}</div>
-      <span class="go">Đặt lịch gói này →</span></a>`;
+      </a>`;
   }).join('');
   $('bTuVan').href = PAGE+'?text='+encodeURIComponent(`Mình cần tư vấn thêm về ${nh.ten.toLowerCase()}.`);
 }
@@ -245,6 +260,7 @@ function hienThe(t){
   $('theAnh').className='vcard '+lop(t.hangAD);
   $('aHang').innerHTML = esc(t.hangAD)+(t.giam?`<small>GIẢM ${t.giam}%</small>`:'<small>MEMBER</small>');
   $('aTen').textContent=t.ten||''; $('aSdt').textContent=t.sdt||''; $('aGiu').textContent=t.giuHang?('ĐẾN '+t.giuHang):'';
+  $('kQua').innerHTML = t.qua ? '<b>Quà của bạn:</b> '+esc(t.qua) : ''; $('kQua').classList.toggle('hide', !t.qua);
   $('kHangDai').textContent = t.hang && khongDau(t.hang)!==khongDau(t.hangAD) ? t.hang : '';
   $('kTong').textContent=t.tongChi||'0 đ'; $('kThieu').textContent=t.conThieu||'—';
   const ql=String(t.quyenLoi||'').split('\n').map(s=>s.replace(/^\s*-\s*/,'').trim()).filter(Boolean);
