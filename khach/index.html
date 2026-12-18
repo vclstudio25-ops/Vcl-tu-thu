@@ -132,7 +132,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <form id="f" autocomplete="on">
       <label for="sdt">Số điện thoại</label>
       <input id="sdt" type="tel" inputmode="tel" autocomplete="tel" required>
-      <label for="ten">Nghệ danh</label>
+      <label for="ten">Nghệ danh hoặc họ tên</label>
       <input id="ten" type="text" autocomplete="off" required>
       <div class="chk">
         <input id="dongY" type="checkbox">
@@ -181,7 +181,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 <div class="modal hide" id="dk" role="dialog" aria-modal="true" aria-labelledby="dkT">
   <div class="mbox">
     <h2 id="dkT">Điều khoản dữ liệu</h2>
-    <p>VCL Studios chỉ dùng số điện thoại và nghệ danh bạn nhập để tra thẻ thành viên của bạn. Số điện thoại được mã hóa, không hiển thị đầy đủ và không chia sẻ cho bên thứ ba.</p>
+    <p>VCL Studios chỉ dùng số điện thoại và nghệ danh (hoặc họ tên) bạn nhập để tra thẻ thành viên của bạn. Số điện thoại được mã hóa, không hiển thị đầy đủ và không chia sẻ cho bên thứ ba.</p>
     <p class="mute">Theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân. Muốn xóa thông tin, bạn nhắn page VCL bất cứ lúc nào.</p>
     <button class="btn" id="dkOk" type="button">Xác nhận</button>
     <button class="lnk" id="dkHuy" type="button">Đóng</button>
@@ -284,7 +284,7 @@ function veGia(id){
 $('f').onsubmit = async e=>{
   e.preventDefault(); $('err').textContent='';
   const sdt=$('sdt').value.trim(), ten=$('ten').value.trim();
-  if(!sdt||!ten){$('err').textContent='Bạn điền đủ số điện thoại và nghệ danh nhé.';return}
+  if(!sdt||!ten){$('err').textContent='Bạn điền đủ số điện thoại và nghệ danh hoặc họ tên nhé.';return}
   if(!$('dongY').checked){moDK();return}
   $('bXem').disabled=true; $('bXem').textContent='Đang tra…';
   try{
