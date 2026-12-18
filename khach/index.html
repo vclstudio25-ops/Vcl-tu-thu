@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ebe7df;--card:#f7f5f0;--in:#fff;--ink:#121212;--mute:#55514b;--acc:#ff5a26;--line:#121212;--soft:#cfc9be;--gold:#ffc83d;--sh:5px 5px 0 #121212;
+:root{--bg:#ebe7df;--card:#f7f5f0;--in:#fff;--ink:#121212;--mute:#55514b;--acc:#ff5a26;--line:#121212;--soft:#cfc9be;--gold:#ffc83d;--sh:3px 3px 0 #121212;
   --hd:'Anton',Impact,'Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--tx:'Be Vietnam Pro',system-ui,sans-serif;
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
@@ -20,34 +20,34 @@ h1 i{font-style:normal;color:var(--acc)}
 h2{font:400 26px/1 var(--hd);margin:0 0 12px;text-transform:uppercase;letter-spacing:.02em}
 p{margin:6px 0}
 .mute{color:var(--mute);font-size:14.5px}
-.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 10px;border-bottom:3px solid var(--ink);margin-bottom:14px;font:700 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.brand b{font:400 24px/1 var(--hd);letter-spacing:.06em;white-space:nowrap}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:6px 0 12px;border-bottom:1.5px solid var(--ink);margin-bottom:14px}
+.brand b{font:400 34px/1 var(--hd);letter-spacing:.04em;white-space:nowrap}
 .brand b em{font-style:normal;color:var(--acc)}
-.brand span{text-align:right;line-height:1.35;color:var(--mute)}
+.brand span{font:700 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .kick{display:inline-block;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:3px 8px;transform:rotate(-1.5deg)}
-section{background:var(--card);border:2px solid var(--line);box-shadow:var(--sh);border-radius:4px;padding:16px;margin:18px 0}
+section{background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh);border-radius:4px;padding:16px;margin:18px 0}
 label{display:block;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:12px 0 5px}
-input[type=tel],input[type=text]{width:100%;font:16px var(--tx);padding:12px;border-radius:2px;border:2px solid var(--line);background:var(--in);color:var(--ink)}
+input[type=tel],input[type=text]{width:100%;font:16px var(--tx);padding:12px;border-radius:2px;border:1.5px solid var(--line);background:var(--in);color:var(--ink)}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13.5px;color:var(--mute)}
 .chk label{font:13.5px/1.5 var(--tx);letter-spacing:0;text-transform:none;color:var(--mute)!important}
 .chk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--acc)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;font:400 20px var(--hd);letter-spacing:.06em;text-transform:uppercase;min-height:52px;border-radius:2px;border:2px solid var(--line);box-shadow:var(--sh);background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;font:400 20px var(--hd);letter-spacing:.06em;text-transform:uppercase;min-height:52px;border-radius:2px;border:1.5px solid var(--line);box-shadow:var(--sh);background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
-.btn.alt{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--acc)}
+.btn.alt{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--acc)}
 .btn:disabled{opacity:.45}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .err{color:#c42400;font-weight:700;font-size:14px;margin-top:10px;min-height:1em}
 .hide{display:none!important}
 .chk a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(18,18,18,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px}
-.mbox{width:100%;max-width:520px;background:var(--card);border:2px solid var(--line);box-shadow:var(--sh);padding:18px 18px 10px;margin-bottom:8px}
+.mbox{width:100%;max-width:520px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh);padding:18px 18px 10px;margin-bottom:8px}
 .mbox p{font-size:15px}
 .mbox .btn{margin-top:14px}
 .lnk{display:block;width:100%;min-height:44px;background:none;border:0;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);cursor:pointer}
 @media(min-width:600px){.modal{align-items:center}}
 
 /* Ảnh thẻ */
-.vcard{position:relative;aspect-ratio:1.586;border-radius:14px;padding:18px 20px;overflow:hidden;color:#fff;isolation:isolate;border:2px solid var(--line);
+.vcard{position:relative;aspect-ratio:1.586;border-radius:14px;padding:18px 20px;overflow:hidden;color:#fff;isolation:isolate;border:1.5px solid var(--line);
   box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
 .vcard::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bgc)}
 .vcard::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--noise);opacity:.35;mix-blend-mode:overlay}
@@ -71,14 +71,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .quaNho b{color:var(--acc)}
 .hero{margin:4px 4px 0}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.tiers button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:2px;padding:9px 6px;text-align:center}
+.tiers button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:2px;padding:9px 6px;text-align:center}
 .tiers button.on{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--acc)}
 .tiers b{display:block;font:400 18px/1.1 var(--hd);letter-spacing:.03em;text-transform:uppercase}
 .tiers em{display:block;font:400 22px/1.2 var(--hd);font-style:normal;color:var(--acc)}
 .tiers span{display:block;font:500 10.5px var(--mono);color:inherit;opacity:.75}
 .cap{font:700 11px var(--mono);letter-spacing:.06em;color:var(--mute);text-align:center;margin-top:8px;text-transform:uppercase}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.stat{background:var(--card);border:2px solid var(--line);border-radius:2px;padding:10px 12px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:2px;padding:10px 12px}
 .stat b{display:block;font:400 26px/1.1 var(--hd);letter-spacing:.02em;color:var(--acc);font-variant-numeric:tabular-nums}
 .stat span{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 ul.ql{margin:6px 0;padding-left:18px}
@@ -89,19 +89,19 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 
 /* Bảng giá */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 4px 10px 0;scrollbar-width:none}
-.chips button{flex:0 0 auto;font:700 12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;min-height:42px;padding:8px 12px;border-radius:2px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button{flex:0 0 auto;font:700 12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;min-height:42px;padding:8px 12px;border-radius:2px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button.on{background:var(--acc);color:#fff;box-shadow:3px 3px 0 var(--ink)}
 .banner{padding:10px 12px;margin:6px 0 8px;background:var(--ink);color:#fff;font-size:14.5px;border-left:6px solid var(--acc)}
 .banner b{color:var(--acc)}
-.pk{display:block;width:100%;text-decoration:none;color:inherit;border-radius:2px;padding:16px;margin:12px 0;background:var(--card);border:2px solid var(--line);box-shadow:var(--sh);position:relative;transition:transform .08s}
+.pk{display:block;width:100%;text-decoration:none;color:inherit;border-radius:2px;padding:16px;margin:12px 0;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh);position:relative;transition:transform .08s}
 .pk:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .pk .nm{font:400 24px/1.05 var(--hd);text-transform:uppercase;letter-spacing:.02em;padding-right:64px}
 .pk .ds{font-size:14px;color:var(--mute);margin:4px 0 10px}
 .pk .pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:2px dashed var(--soft);padding-top:8px}
 .pk .now{font:400 30px/1.1 var(--hd);letter-spacing:.02em;color:var(--acc);font-variant-numeric:tabular-nums}
 .pk .old{font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:line-through}
-.pk .tag{position:absolute;top:-10px;right:12px;font:400 18px var(--hd);padding:3px 10px;background:var(--acc);color:#fff;border:2px solid var(--line);transform:rotate(4deg)}
-.qua{margin-top:14px;padding:12px 14px;background:var(--acc);color:#fff;border:2px solid var(--line);box-shadow:var(--sh);font-size:15px}
+.pk .tag{position:absolute;top:-10px;right:12px;font:400 18px var(--hd);padding:3px 10px;background:var(--acc);color:#fff;border:1.5px solid var(--line);transform:rotate(4deg)}
+.qua{margin-top:14px;padding:12px 14px;background:var(--acc);color:#fff;border:1.5px solid var(--line);box-shadow:var(--sh);font-size:15px}
 .qua b{font:400 18px var(--hd);letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
 .hint{font:700 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:2px 0 4px}
 .foot{margin-top:20px}
@@ -110,7 +110,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 </head>
 <body>
 <main>
-<div class="brand"><b>VCL<em>/</em>STUDIOS</b><span>Phòng thu âm chuyên nghiệp<br>tại Hà Nội</span></div>
+<div class="brand"><b>VCL<em>/</em>STUDIOS</b><span>Phòng thu âm chuyên nghiệp tại Hà Nội</span></div>
 
 <!-- ============ CHƯA TRA THẺ ============ -->
 <div id="vTruoc">
@@ -195,10 +195,12 @@ const PAGE = 'https://m.me/Vclstudios25';
 /* Nhóm gói. giam:true = được giảm theo hạng thẻ (dịch vụ thu âm, tab Danh mục mục 5). Cưới/DN và beat không giảm. */
 const NHOM = [
   {id:'canhan', ten:'Thu âm dự án cá nhân', ma:['coverdemo','tieuchuan','phathanh','premium'], giam:true},
-  {id:'cuoi',   ten:'Thu âm đám cưới',      ma:['loihen','doita','kyniem','trondoi'], giam:false},
-  {id:'dn',     ten:'Thu âm doanh nghiệp',  ma:['loihen','doita','kyniem','trondoi'], giam:false},
   {id:'beat',   ten:'Làm beat',             ma:['beatcover','beatoriginal'], giam:false},
   {id:'phong',  ten:'Dịch vụ phòng thu',    ma:['rawvocal','thuephong','mixing'], giam:true}
+];
+const NHOM_LINK = [
+  {id:'cuoi', ten:'Thu âm đám cưới',     ma:['loihen','doita','kyniem','trondoi'], giam:false},
+  {id:'dn',   ten:'Thu âm doanh nghiệp', ma:['loihen','doita','kyniem','trondoi'], giam:false}
 ];
 const MO_TA = {
   coverdemo:'60 phút · thu cover hoặc demo · tặng 1 clip ngắn · sửa 1 lần',
@@ -248,7 +250,7 @@ function veChips(){
 }
 function veGia(id){
   nhomDangMo=id;
-  const nh=NHOM.find(n=>n.id===id)||NHOM[0];
+  const nh=NHOM.concat(NHOM_LINK).find(n=>n.id===id)||NHOM[0];
   $('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===nh.id));
   const pctHang = THE && nh.giam ? THE.giam : 0;
   const coQua = THE && THE.qua && (nh.giam||nh.id==='beat');
@@ -317,8 +319,9 @@ function hienThe(t){
 
 /* ---------- Link riêng 1 nhóm, không cần tra thẻ: ?nhom=dn | cuoi | canhan | beat | phong ---------- */
 const nhomUrl = new URLSearchParams(location.search).get('nhom');
-if (nhomUrl && NHOM.some(n=>n.id===nhomUrl)) {
-  const nh = NHOM.find(n=>n.id===nhomUrl);
+const TAT_CA = NHOM.concat(NHOM_LINK);
+if (nhomUrl && TAT_CA.some(n=>n.id===nhomUrl)) {
+  const nh = TAT_CA.find(n=>n.id===nhomUrl);
   $('vTruoc').classList.add('hide'); $('vGia').classList.remove('hide');
   $('giaTieuDe').textContent = 'Bảng giá ' + nh.ten.toLowerCase();
   veChips(); veGia(nhomUrl); $('chips').classList.add('hide');
