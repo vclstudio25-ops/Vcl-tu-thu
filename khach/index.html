@@ -65,6 +65,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .t-chimung{--bgc:linear-gradient(135deg,#8ea6c0,#2f4561 55%,#6f87a2)}
 .t-bangdinh{--bgc:linear-gradient(135deg,#1b1b1b,#000 50%,#2a2312)}
 .t-bangdinh .tier{color:var(--gold)}
+.t-qua{--bgc:linear-gradient(125deg,#ffb36b 0%,#ff7a2e 30%,#ff5a26 55%,#ff9a4d 80%,#ffd0a0 100%)}
+.t-qua .tier small{background:#121212;color:#fff}
+.quaNho{font:600 13.5px var(--tx);color:var(--mute);margin:12px 2px 0}
+.quaNho b{color:var(--acc)}
 .hero{margin:4px 4px 0}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 .tiers button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:2px;padding:9px 6px;text-align:center}
@@ -147,7 +151,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <div class="chip"></div>
     <div><div class="who" id="aTen"></div><div class="meta"><span id="aSdt"></span><span id="aGiu"></span></div></div>
   </div>
-  <div class="qua hide" id="kQua"></div>
+  <p class="quaNho hide" id="kQua"></p>
   <p class="mute" id="kHangDai" style="margin-top:10px"></p>
   <div class="stats">
     <div class="stat"><b id="kTong"></b><span>Tổng chi tiêu</span></div>
@@ -250,8 +254,7 @@ function veGia(id){
   const coQua = THE && THE.qua && (nh.giam||nh.id==='beat');
   const bn=$('giamBanner');
   if(coQua){
-    bn.innerHTML = `<b>Quà mở thẻ -${QUA_PCT}%</b> cho đơn đầu tiên: áp cho ${nh.id==='beat'?'gói làm beat':'gói từ '+tien(QUA_TU)}${pctHang?`, gói khác giảm ${pctHang}% theo hạng`:''}.`;
-    bn.classList.remove('hide');
+    bn.classList.add('hide');
   } else if(THE && THE.giam){
     bn.innerHTML = nh.giam ? `Hạng <b>${esc(THE.hangAD)}</b>: giá dưới đây đã trừ <b>${pctHang}%</b>.` : `Nhóm này chưa áp dụng giảm giá theo hạng thẻ.`;
     bn.classList.remove('hide');
@@ -294,14 +297,14 @@ function hienThe(t){
   THE=t; t.giam=Number(t.giam)||0;
   t.hangAD = t.hangAD && !/chưa/i.test(t.hangAD) ? t.hangAD : 'Thành viên';
   if(t.qua){
-    $('theAnh').className='vcard t-bangdinh';
+    $('theAnh').className='vcard t-qua';
     $('aHang').innerHTML = 'Quà mở thẻ<br><small>GIẢM 15% LẦN ĐẦU</small>';
   } else {
     $('theAnh').className='vcard '+lop(t.hangAD);
     $('aHang').innerHTML = esc(t.hangAD)+'<br>'+(t.giam?`<small>GIẢM ${t.giam}%</small>`:'<small>MEMBER</small>');
   }
   $('aTen').textContent=t.ten||''; $('aSdt').textContent=t.sdt||''; $('aGiu').textContent=t.giuHang?('ĐẾN '+t.giuHang):'';
-  $('kQua').innerHTML = t.qua ? `<b>Quà mở thẻ:</b> đơn đầu tiên được giảm ${QUA_PCT}% như hạng cao nhất Băng Dính, cho gói thu từ ${tien(QUA_TU)} và làm beat. Hạng của bạn: ${esc(t.hangAD)}.` : ''; $('kQua').classList.toggle('hide', !t.qua);
+  $('kQua').innerHTML = t.qua ? `Được trải nghiệm <b>hạng cao nhất</b> tại studio cho đơn đầu tiên.` : ''; $('kQua').classList.toggle('hide', !t.qua);
   $('kHangDai').textContent = t.hang && khongDau(t.hang)!==khongDau(t.hangAD) ? t.hang : '';
   $('kTong').textContent=dongTien(t.tongChi)||'0đ'; $('kThieu').textContent=dongTien(t.conThieu)||'—';
   const ql=String(t.quyenLoi||'').split('\n').map(s=>s.replace(/^\s*-\s*/,'').trim()).filter(Boolean);
