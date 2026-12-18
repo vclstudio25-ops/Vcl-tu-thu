@@ -292,9 +292,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const khongDau=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
 const HANG={
   member:{ten:'Thành viên',tu:'0đ',ql:['Voucher quay lại theo từng gói','Lên video kênh VCL, có tag bạn']},
-  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm, làm beat','Tặng artwork 500k khi book combo thu âm + làm beat + phát hành']},
-  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm, làm beat','Collab IG, TikTok, Facebook của VCL','Tặng MV lyric 1,5 triệu khi book combo phát hành + beat']},
-  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm, làm beat','Tặng MV lyric 1,5 triệu + artwork 500k khi book combo thu âm + làm beat','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất']}
+  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm, làm beat','Tặng artwork (trị giá 500.000đ) khi book combo thu âm + làm beat + phát hành']},
+  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm, làm beat','Collab IG, TikTok, Facebook của VCL','Tặng MV lyric (trị giá 1.500.000đ) khi book combo phát hành + beat']},
+  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm, làm beat','Tặng MV lyric (trị giá 1.500.000đ) + artwork (trị giá 500.000đ) khi book combo thu âm + làm beat','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất']}
 };
 const liQL=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 const lop=h=>{h=khongDau(h);return h.startsWith('bang dinh')?'t-bangdinh':h.startsWith('chim ung')?'t-chimung':h.startsWith('bo ket')?'t-boket':'t-member'};
@@ -375,7 +375,7 @@ function hienThe(t){
   if(t.qua){
     $('theAnh').className='vcard t-qua';
     $('aHang').innerHTML = 'Quà mở thẻ<br><small>GIẢM 15% ĐƠN ĐẦU</small>';
-    $('aQuyen').innerHTML = liQL(['Trải nghiệm hạng cao nhất cho đơn đầu','Áp dụng gói thu từ 849k và làm beat'].concat(hk==='member'?[]:H.ql.slice(0,1)));
+    $('aQuyen').innerHTML = liQL(['Giảm 15% đơn đầu tiên (gói thu từ 849k, làm beat)','Tặng artwork, trị giá 500.000đ','Tặng MV lyric, trị giá 1.500.000đ','Áp dụng quà tặng khi book combo thu âm + làm beat'].concat(hk==='member'?[]:H.ql.slice(0,1)));
   } else {
     $('theAnh').className='vcard '+lop(t.hangAD);
     $('aHang').innerHTML = esc(t.hangAD)+'<br>'+(t.giam?`<small>GIẢM ${t.giam}%</small>`:'<small>MEMBER</small>');
