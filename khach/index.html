@@ -221,6 +221,9 @@ const GIA = {
   kyniem:['Gói Kỷ Niệm',1449000], trondoi:['Gói Trọn Đời',2999000]
 };
 let THE=null, nhomDangMo=null;
+/* Quà mở thẻ: đơn đầu giảm 15% (trải nghiệm hạng Băng Dính) cho gói thu từ 849k và làm beat. Hết khi có buổi đã thanh toán sau ngày đăng ký (Apps Script bỏ cột Quà). */
+const QUA_PCT=15, QUA_TU=849000;
+const duocQua=(nh,gia)=>!!(THE&&THE.qua)&&((nh.giam&&gia>=QUA_TU)||nh.id==='beat');
 fetch(API_URL+'?a=gia').then(r=>r.json()).then(j=>{
   if(!j.ok||!j.goi) return;
   j.goi.forEach(g=>{ const n=Number(String(g.gia).replace(/\D/g,'')); if(g.ma&&n) GIA[g.ma]=[g.ten.replace(/\s*\(cưới \/ DN\)/,''),n]; });
@@ -229,7 +232,7 @@ fetch(API_URL+'?a=gia').then(r=>r.json()).then(j=>{
 }).catch(()=>{});
 
 const $=id=>document.getElementById(id);
-const tien=n=>n.toLocaleString('vi-VN')+'đ';
+const tien=n=>n.toLocaleString('vi-VN').replace(/,/g,'.')+'đ';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const khongDau=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
 const lop=h=>{h=khongDau(h);return h.startsWith('bang dinh')?'t-bangdinh':h.startsWith('chim ung')?'t-chimung':h.startsWith('bo ket')?'t-boket':'t-member'};
@@ -243,20 +246,26 @@ function veGia(id){
   nhomDangMo=id;
   const nh=NHOM.find(n=>n.id===id)||NHOM[0];
   $('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===nh.id));
-  const pct = THE && nh.giam ? THE.giam : 0;
+  const pctHang = THE && nh.giam ? THE.giam : 0;
+  const coQua = THE && THE.qua && (nh.giam||nh.id==='beat');
   const bn=$('giamBanner');
-  if(THE && THE.giam){
-    bn.innerHTML = nh.giam ? `Hạng <b>${esc(THE.hangAD)}</b>: giá dưới đây đã trừ <b>${pct}%</b>.` : `Nhóm này chưa áp dụng giảm giá theo hạng thẻ.`;
+  if(coQua){
+    bn.innerHTML = `<b>Quà mở thẻ -${QUA_PCT}%</b> cho đơn đầu tiên: áp cho ${nh.id==='beat'?'gói làm beat':'gói từ '+tien(QUA_TU)}${pctHang?`, gói khác giảm ${pctHang}% theo hạng`:''}.`;
+    bn.classList.remove('hide');
+  } else if(THE && THE.giam){
+    bn.innerHTML = nh.giam ? `Hạng <b>${esc(THE.hangAD)}</b>: giá dưới đây đã trừ <b>${pctHang}%</b>.` : `Nhóm này chưa áp dụng giảm giá theo hạng thẻ.`;
     bn.classList.remove('hide');
   } else bn.classList.add('hide');
   $('dsGoi').innerHTML = nh.ma.map(ma=>{
     let [ten,gia]=GIA[ma]||[ma,0]; if(!gia) return '';
     let moTa = MO_TA[ma]||'';
     if(nh.id==='dn' && DN[ma]){ ten=DN[ma][0]; moTa=DN[ma][1]; }
+    const qua = duocQua(nh,gia) && QUA_PCT>pctHang;
+    const pct = qua ? QUA_PCT : pctHang;
     const moi = pct ? Math.round(gia*(100-pct)/100/1000)*1000 : gia;
     const ai = THE ? ` (${THE.ten}, hạng ${THE.hangAD})` : '';
     const goc = nh.id==='dn' && DN[ma] ? ` (gói ${GIA[ma][0]})` : '';
-    const msg = `Mình muốn đặt ${ten}${goc} – ${nh.ten}, ${pct?`giá thẻ ${tien(moi)} (đã giảm ${pct}%)`:`giá ${tien(gia)}`}${ai}. VCL xếp lịch giúp mình nhé!`;
+    const msg = `Mình muốn đặt ${ten}${goc} – ${nh.ten}, ${pct?`giá thẻ ${tien(moi)} (${qua?'quà mở thẻ ':'đã '}giảm ${pct}%)`:`giá ${tien(gia)}`}${ai}. VCL xếp lịch giúp mình nhé!`;
     return `<a class="pk" href="${PAGE}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">
       ${pct?`<span class="tag">-${pct}%</span>`:''}
       <div class="nm">${esc(ten)}</div><div class="ds">${esc(moTa)}</div>
@@ -270,7 +279,7 @@ function veGia(id){
 $('f').onsubmit = async e=>{
   e.preventDefault(); $('err').textContent='';
   const sdt=$('sdt').value.trim(), ten=$('ten').value.trim();
-  if(!sdt||!ten){$('err').textContent='Bạn điền đủ số điện thoại và rap name nhé.';return}
+  if(!sdt||!ten){$('err').textContent='Bạn điền đủ số điện thoại và nghệ danh nhé.';return}
   if(!$('dongY').checked){moDK();return}
   $('bXem').disabled=true; $('bXem').textContent='Đang tra…';
   try{
@@ -284,10 +293,15 @@ $('f').onsubmit = async e=>{
 function hienThe(t){
   THE=t; t.giam=Number(t.giam)||0;
   t.hangAD = t.hangAD && !/chưa/i.test(t.hangAD) ? t.hangAD : 'Thành viên';
-  $('theAnh').className='vcard '+lop(t.hangAD);
-  $('aHang').innerHTML = esc(t.hangAD)+'<br>'+(t.giam?`<small>GIẢM ${t.giam}%</small>`:'<small>MEMBER</small>');
+  if(t.qua){
+    $('theAnh').className='vcard t-bangdinh';
+    $('aHang').innerHTML = 'Quà mở thẻ<br><small>GIẢM 15% LẦN ĐẦU</small>';
+  } else {
+    $('theAnh').className='vcard '+lop(t.hangAD);
+    $('aHang').innerHTML = esc(t.hangAD)+'<br>'+(t.giam?`<small>GIẢM ${t.giam}%</small>`:'<small>MEMBER</small>');
+  }
   $('aTen').textContent=t.ten||''; $('aSdt').textContent=t.sdt||''; $('aGiu').textContent=t.giuHang?('ĐẾN '+t.giuHang):'';
-  $('kQua').innerHTML = t.qua ? '<b>Quà của bạn:</b> '+esc(t.qua) : ''; $('kQua').classList.toggle('hide', !t.qua);
+  $('kQua').innerHTML = t.qua ? `<b>Quà mở thẻ:</b> đơn đầu tiên được giảm ${QUA_PCT}% như hạng cao nhất Băng Dính, cho gói thu từ ${tien(QUA_TU)} và làm beat. Hạng của bạn: ${esc(t.hangAD)}.` : ''; $('kQua').classList.toggle('hide', !t.qua);
   $('kHangDai').textContent = t.hang && khongDau(t.hang)!==khongDau(t.hangAD) ? t.hang : '';
   $('kTong').textContent=dongTien(t.tongChi)||'0đ'; $('kThieu').textContent=dongTien(t.conThieu)||'—';
   const ql=String(t.quyenLoi||'').split('\n').map(s=>s.replace(/^\s*-\s*/,'').trim()).filter(Boolean);
