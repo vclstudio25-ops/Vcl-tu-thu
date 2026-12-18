@@ -38,6 +38,13 @@ input[type=tel],input[type=text]{width:100%;font:16px var(--tx);padding:12px;bor
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .err{color:#c42400;font-weight:700;font-size:14px;margin-top:10px;min-height:1em}
 .hide{display:none!important}
+.chk a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(18,18,18,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.mbox{width:100%;max-width:520px;background:var(--card);border:2px solid var(--line);box-shadow:var(--sh);padding:18px 18px 10px;margin-bottom:8px}
+.mbox p{font-size:15px}
+.mbox .btn{margin-top:14px}
+.lnk{display:block;width:100%;min-height:44px;background:none;border:0;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+@media(min-width:600px){.modal{align-items:center}}
 
 /* Ảnh thẻ */
 .vcard{position:relative;aspect-ratio:1.586;border-radius:14px;padding:18px 20px;overflow:hidden;color:#fff;isolation:isolate;border:2px solid var(--line);
@@ -68,7 +75,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .cap{font:700 11px var(--mono);letter-spacing:.06em;color:var(--mute);text-align:center;margin-top:8px;text-transform:uppercase}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .stat{background:var(--card);border:2px solid var(--line);border-radius:2px;padding:10px 12px}
-.stat b{display:block;font:400 24px/1.1 var(--hd);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.stat b{display:block;font:400 26px/1.1 var(--hd);letter-spacing:.02em;color:var(--acc);font-variant-numeric:tabular-nums}
 .stat span{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 ul.ql{margin:6px 0;padding-left:18px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -107,7 +114,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <div class="vcard t-chimung" id="demo">
       <div class="top"><div class="logo">VCL<small>MEMBER CARD</small></div><div class="tier" id="dHang">Chim Ưng<br><small>GIẢM 10%</small></div></div>
       <div class="chip"></div>
-      <div><div class="who">Rap name của bạn</div><div class="meta"><span>09•• ••• •••</span><span>VCL STUDIOS</span></div></div>
+      <div><div class="who">Nghệ danh của bạn</div><div class="meta"><span>09•• ••• •••</span></div></div>
     </div>
   </div>
   <div class="tiers" id="dTiers">
@@ -115,19 +122,17 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <button type="button" class="on" data-c="t-chimung" data-n="Chim Ưng" data-g="10"><b>Chim Ưng</b><em>-10%</em><span>từ 9.999.000đ</span></button>
     <button type="button" data-c="t-bangdinh" data-n="Băng Dính" data-g="15"><b>Băng Dính</b><em>-15%</em><span>từ 19.999.000đ</span></button>
   </div>
-  <p class="cap">Bấm từng hạng để xem thẻ · giảm cho mọi buổi thu</p>
   <h1>Thẻ thành viên <i>VCL</i></h1>
-  <p class="mute">Nhập SĐT và rap name để xem hạng thẻ, tổng chi tiêu và bảng giá đã trừ ưu đãi dành riêng cho bạn.</p>
   <section>
     <h2>Xem thẻ của bạn</h2>
     <form id="f" autocomplete="on">
       <label for="sdt">Số điện thoại</label>
-      <input id="sdt" type="tel" inputmode="tel" placeholder="Ví dụ 0912 345 678" autocomplete="tel" required>
-      <label for="ten">Rap name (nghệ danh)</label>
-      <input id="ten" type="text" placeholder="Gõ có dấu hay không dấu đều được" autocomplete="off" required>
+      <input id="sdt" type="tel" inputmode="tel" autocomplete="tel" required>
+      <label for="ten">Nghệ danh</label>
+      <input id="ten" type="text" autocomplete="off" required>
       <div class="chk">
         <input id="dongY" type="checkbox">
-        <label for="dongY" style="margin:0">Tôi đồng ý cho VCL Studios dùng số điện thoại và rap name này chỉ để tra thẻ thành viên của tôi, theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</label>
+        <label for="dongY" style="margin:0">Tôi đồng ý với <a href="#" id="xemDK">điều khoản dữ liệu</a></label>
       </div>
       <button class="btn" id="bXem" type="submit">Xem thẻ và bảng giá của tôi</button>
       <div class="err" id="err" role="alert"></div>
@@ -169,6 +174,15 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
   </div>
 </div>
 </main>
+<div class="modal hide" id="dk" role="dialog" aria-modal="true" aria-labelledby="dkT">
+  <div class="mbox">
+    <h2 id="dkT">Điều khoản dữ liệu</h2>
+    <p>VCL Studios chỉ dùng số điện thoại và nghệ danh bạn nhập để tra thẻ thành viên của bạn. Số điện thoại được mã hóa, không hiển thị đầy đủ và không chia sẻ cho bên thứ ba.</p>
+    <p class="mute">Theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân. Muốn xóa thông tin, bạn nhắn page VCL bất cứ lúc nào.</p>
+    <button class="btn" id="dkOk" type="button">Xác nhận</button>
+    <button class="lnk" id="dkHuy" type="button">Đóng</button>
+  </div>
+</div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbwY-uxMAGrBs9ZIQjAW_soezRHG3c3z26JvlLfgacQFPgXcsNlzjIe_aN1maPsAu3hwDQ/exec';
@@ -257,7 +271,7 @@ $('f').onsubmit = async e=>{
   e.preventDefault(); $('err').textContent='';
   const sdt=$('sdt').value.trim(), ten=$('ten').value.trim();
   if(!sdt||!ten){$('err').textContent='Bạn điền đủ số điện thoại và rap name nhé.';return}
-  if(!$('dongY').checked){$('err').textContent='Bạn cần tích ô đồng ý để tra thẻ.';return}
+  if(!$('dongY').checked){moDK();return}
   $('bXem').disabled=true; $('bXem').textContent='Đang tra…';
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sdt,ten,dongY:true})});
@@ -275,7 +289,7 @@ function hienThe(t){
   $('aTen').textContent=t.ten||''; $('aSdt').textContent=t.sdt||''; $('aGiu').textContent=t.giuHang?('ĐẾN '+t.giuHang):'';
   $('kQua').innerHTML = t.qua ? '<b>Quà của bạn:</b> '+esc(t.qua) : ''; $('kQua').classList.toggle('hide', !t.qua);
   $('kHangDai').textContent = t.hang && khongDau(t.hang)!==khongDau(t.hangAD) ? t.hang : '';
-  $('kTong').textContent=t.tongChi||'0 đ'; $('kThieu').textContent=t.conThieu||'—';
+  $('kTong').textContent=dongTien(t.tongChi)||'0đ'; $('kThieu').textContent=dongTien(t.conThieu)||'—';
   const ql=String(t.quyenLoi||'').split('\n').map(s=>s.replace(/^\s*-\s*/,'').trim()).filter(Boolean);
   $('kQuyen').innerHTML = ql.length? ql.map(s=>`<li>${esc(s)}</li>`).join('') : '<li>Thu 1 buổi để mở quyền lợi theo hạng.</li>';
   $('kLich').innerHTML = (t.lich&&t.lich.length)? t.lich.map(l=>`<tr><td>${esc(l.goi)}</td><td class="r">${esc(l.ngay)}</td></tr>`).join('') : '<tr><td class="mute">Chưa có lần thu nào được ghi.</td></tr>';
@@ -298,6 +312,16 @@ document.querySelectorAll('#dTiers button').forEach(b=>b.onclick=()=>{
   document.getElementById('demo').className='vcard '+b.dataset.c;
   document.getElementById('dHang').innerHTML=b.dataset.n+'<br><small>GIẢM '+b.dataset.g+'%</small>';
 });
+function dongTien(v){if(v===''||v==null)return '';const n=Number(String(v).replace(/[^\d-]/g,''));return isNaN(n)?String(v):n.toLocaleString('vi-VN').replace(/,/g,'.')+'đ'}
+const dkEl=document.getElementById('dk');
+function moDK(){dkEl.classList.remove('hide');document.getElementById('dkOk').focus()}
+function dongDK(){dkEl.classList.add('hide')}
+document.getElementById('dongY').addEventListener('click',e=>{if(e.target.checked){e.preventDefault();moDK()}});
+document.getElementById('xemDK').onclick=e=>{e.preventDefault();moDK()};
+document.getElementById('dkOk').onclick=()=>{document.getElementById('dongY').checked=true;document.getElementById('err').textContent='';dongDK()};
+document.getElementById('dkHuy').onclick=dongDK;
+dkEl.onclick=e=>{if(e.target===dkEl)dongDK()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dongDK()});
 </script>
 </body>
 </html>
