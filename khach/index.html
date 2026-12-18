@@ -31,7 +31,7 @@ input[type=tel],input[type=text]{width:100%;font:16px var(--tx);padding:12px;bor
 .chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13.5px;color:var(--mute)}
 .chk label{font:13.5px/1.5 var(--tx);letter-spacing:0;text-transform:none;color:var(--mute)!important}
 .chk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--acc)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;font:400 20px var(--hd);letter-spacing:.06em;text-transform:uppercase;min-height:52px;border-radius:2px;border:1.5px solid var(--line);box-shadow:var(--sh);background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;font:400 20px var(--hd);letter-spacing:.06em;text-transform:uppercase;min-height:52px;border-radius:2px;border:1.5px solid var(--line);box-shadow:var(--sh);background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;text-align:center;line-height:1.15;padding:8px 12px}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .btn.alt{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--acc)}
 .btn:disabled{opacity:.45}
@@ -116,7 +116,8 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 .combo .ds,.combo .xem,.combo .old{color:#ddd}
 .combo .lb{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:#fff;padding:3px 7px;margin-bottom:8px}
 .tt{margin-top:14px;border:2px solid var(--ink);padding:14px;background:#fff}
-.tt h3{margin:0 0 8px}
+.tt h3{margin:0 0 8px;text-align:center}
+.tt img{max-width:300px!important}
 .tt img{display:block;width:100%;max-width:260px;margin:4px auto 10px;aspect-ratio:1/1;object-fit:contain;background:#f3f3f3}
 .tt .dong2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--soft);font-size:14.5px}
 .tt .dong2 b{font-family:var(--mono);word-break:break-all}
@@ -227,6 +228,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
   <div class="mbox gbox">
     <button type="button" class="dong" id="gDong" aria-label="Đóng">×</button>
     <h2 id="gTen"></h2>
+    <div id="gCT">
     <div id="gTag"></div>
     <div class="gpr" id="gGia"></div>
     <ul class="gds" id="gDs"></ul>
@@ -234,8 +236,9 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <div id="gHd"></div>
     <p class="mute" id="gCoc"></p>
     <button type="button" class="btn" id="gDat">Đặt lịch ngay</button>
+    </div>
     <div class="tt hide" id="gTT">
-      <h3>Chuyển khoản để giữ lịch</h3>
+      <h3>Quét mã để chuyển khoản giữ lịch</h3>
       <img id="ttQR" alt="Mã QR chuyển khoản VCL Studios">
       <div class="dong2"><span>Số tiền</span><b id="ttTien"></b><button type="button" class="cp" data-cp="tien">Copy</button></div>
       <div class="dong2"><span>Nội dung</span><b id="ttND"></b><button type="button" class="cp" data-cp="nd">Copy</button></div>
@@ -248,6 +251,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
       </ol>
       <a class="btn" id="gBill" href="#" target="_blank" rel="noopener" style="margin-top:12px">Đã chuyển · Gửi bill qua Messenger</a>
       <p class="gnote hide" id="gNote"></p>
+      <button type="button" class="lnk" id="gLai">‹ Xem lại chi tiết gói</button>
     </div>
     <button type="button" class="lnk" id="gDong2">Xem gói khác</button>
   </div>
@@ -308,7 +312,7 @@ const COMBO={ten:'Combo thu âm + làm beat',moTa:'Gói Phát hành + Beat Origi
 const ARTWORK=['Artwork cho bài',500000], MVLYRIC=['MV lyric',1500000];
 CHI_TIET.combo={ds:['Thu âm Gói Phát hành: 1 buổi 120 phút, mix & master chuẩn phát hành, chỉnh phô thủ công từng note, sửa 3 lần, trả bài 3–5 ngày','Beat Original: beat sáng tác mới hoàn toàn (hoặc đánh lại beat khó), demo đầu sau 3 ngày, sửa 3 lần'],
   qua:CHI_TIET.phathanh.qua,coc:CHI_TIET.phathanh.coc+CHI_TIET.beatoriginal.coc,combo:true};
-const MA_CK={coverdemo:'CD',tieuchuan:'TC',phathanh:'PH',premium:'PR',rawvocal:'RV',thuephong:'TP',mixing:'MX',beatcover:'BC',beatoriginal:'BO',combo:'COMBO',loihen:'LH',doita:'DT',kyniem:'KN',trondoi:'TD'};
+const MA_CK={coverdemo:'CD',tieuchuan:'TC',phathanh:'PH',premium:'PR',rawvocal:'RV',thuephong:'TP',mixing:'MX',beatcover:'BC',beatoriginal:'BO',combo:'CB',loihen:'LH',doita:'DT',kyniem:'KN',trondoi:'TD'};
 const TK={bin:'963388',stk:'0359887865',ten:'NGUYEN XUAN TRUONG'};
 /* Gói doanh nghiệp: cùng gói với cưới nhưng tên và mô tả riêng */
 const DN = {
@@ -426,10 +430,10 @@ function moGoi(ma){
   $('gCoc').textContent=!ct.coc?'':ct.tra?`Thanh toán ${tien(ct.coc)} khi đặt.`:ct.combo?`Cọc ${tien(ct.coc)} (Phát hành ${tien(CHI_TIET.phathanh.coc)} + Beat Original ${tien(CHI_TIET.beatoriginal.coc)}). Phần thu âm trả nốt sau buổi thu, phần beat trả nốt sau khi nghe demo đầu tiên.`:ct.beat?`Cọc trước ${tien(ct.coc)}, phần còn lại trả sau khi nghe demo đầu tiên.`:`Cọc ${tien(ct.coc)} khi đặt lịch, phần còn lại trả sau buổi thu.`;
   const soTien=ct.tra?g.moi:(ct.coc||g.moi);
   const sdt=(localStorage.getItem('vcl_sdt')||$('sdt').value||'').replace(/\D/g,'');
-  const nd=('VCL '+(sdt||'')+' '+(MA_CK[ma]||ma.toUpperCase())).replace(/\s+/g,' ').trim();
+  const nd=['VCL',MA_CK[ma]||ma.toUpperCase(),maHang(),sdt].filter(Boolean).join(' ');
   GOI_MO._tt={ma,soTien,nd,msg};
   $('gDat').textContent=(ct.tra?'Đặt ngay · chuyển khoản ':'Đặt lịch ngay · chuyển cọc ')+tien(soTien);
-  $('gDat').classList.remove('hide'); $('gTT').classList.add('hide'); $('gNote').classList.add('hide');
+  $('gCT').classList.remove('hide'); $('gTT').classList.add('hide'); $('gNote').classList.add('hide');
   $('goi').classList.remove('hide'); document.body.style.overflow='hidden'; $('goi').querySelector('.gbox').scrollTop=0;
 }
 /* Đặt lịch = chuyển khoản trước (QR VietQR có sẵn số tiền + nội dung VCL <SĐT> <mã gói>), rồi gửi bill qua Messenger */
@@ -441,9 +445,12 @@ $('gDat').addEventListener('click',()=>{
   $('ttQR').src=`https://img.vietqr.io/image/${TK.bin}-${TK.stk}-compact2.png?amount=${t.soTien}&addInfo=${encodeURIComponent(t.nd)}&accountName=${encodeURIComponent(TK.ten)}`;
   const bill=`${t.msg} Mình đã chuyển khoản ${tien(t.soTien)}, nội dung "${t.nd}". Bill gửi kèm ảnh dưới đây.`;
   t.bill=bill; $('gBill').href=PAGE+'?text='+encodeURIComponent(bill);
-  $('gDat').classList.add('hide'); $('gTT').classList.remove('hide');
-  $('gTT').scrollIntoView({behavior:'smooth',block:'start'});
+  $('gCT').classList.add('hide'); $('gTT').classList.remove('hide');
+  $('goi').querySelector('.gbox').scrollTop=0;
 });
+$('gLai').onclick=()=>{$('gTT').classList.add('hide');$('gCT').classList.remove('hide')};
+/* Mã hạng trong nội dung CK: MT quà mở thẻ, TV, BK, CU, BD */
+function maHang(){ if(!THE) return ''; if(THE.qua) return 'MT'; return {member:'TV',boket:'BK',chimung:'CU',bangdinh:'BD'}[lop(THE.hangAD).slice(2)]||'TV'; }
 $('ttQR').addEventListener('error',()=>{$('ttQR').classList.add('hide')});
 $('ttQR').addEventListener('load',()=>{$('ttQR').classList.remove('hide')});
 $('gTT').addEventListener('click',e=>{
