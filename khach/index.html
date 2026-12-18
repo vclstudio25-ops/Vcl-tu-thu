@@ -111,6 +111,18 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 .pk .pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:2px dashed var(--soft);padding-top:8px}
 .pk .now{font:400 30px/1.1 var(--hd);letter-spacing:.02em;color:var(--acc);font-variant-numeric:tabular-nums}
 .pk .old{font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:line-through}
+.pk{font:inherit;text-align:left;cursor:pointer}
+.pk .xem{margin-left:auto;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.gbox{position:relative;max-height:88vh;overflow:auto}
+.gbox h2{padding-right:36px}
+.gbox .dong{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;font:400 30px/1 var(--hd);cursor:pointer;color:var(--ink)}
+.gpr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.gpr .now{font:400 34px/1.1 var(--hd);color:var(--acc)}
+.gpr .old{font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:line-through}
+.gpr .tag2{font:400 15px var(--hd);letter-spacing:.04em;padding:2px 8px;background:var(--acc);color:#fff;border:1.5px solid var(--line);transform:rotate(-2deg);text-transform:uppercase}
+.gds,.gbox ol{margin:6px 0 10px;padding-left:20px;font-size:15px}
+.gds li,.gbox ol li{margin:4px 0}
+.gbox h3{font:400 19px var(--hd);text-transform:uppercase;letter-spacing:.03em;margin:12px 0 4px}
 .pk .tag{position:absolute;top:-10px;right:12px;font:400 18px var(--hd);padding:3px 10px;background:var(--acc);color:#fff;border:1.5px solid var(--line);transform:rotate(4deg)}
 .qua{margin-top:14px;padding:12px 14px;background:var(--acc);color:#fff;border:1.5px solid var(--line);box-shadow:var(--sh);font-size:15px}
 .qua b{font:400 18px var(--hd);letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
@@ -181,7 +193,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 <div id="vGia" class="hide">
   <h2 style="margin-top:22px" id="giaTieuDe">Bảng giá dành cho bạn</h2>
   <div class="chips" id="chips"></div>
-  <p class="hint">Bấm vào gói để nhắn VCL đặt lịch ngay.</p>
+  <p class="hint">Bấm vào gói để xem chi tiết và đặt lịch ngay.</p>
   <div class="banner hide" id="giamBanner"></div>
   <div id="dsGoi"></div>
   <div class="foot">
@@ -190,6 +202,18 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
   </div>
 </div>
 </main>
+<div class="modal hide" id="goi" role="dialog" aria-modal="true" aria-labelledby="gTen">
+  <div class="mbox gbox">
+    <button type="button" class="dong" id="gDong" aria-label="Đóng">×</button>
+    <h2 id="gTen"></h2>
+    <div class="gpr" id="gGia"></div>
+    <ul class="gds" id="gDs"></ul>
+    <div id="gHd"></div>
+    <p class="mute" id="gCoc"></p>
+    <a class="btn" id="gDat" href="#" target="_blank" rel="noopener">Đặt lịch ngay</a>
+    <button type="button" class="lnk" id="gDong2">Xem gói khác</button>
+  </div>
+</div>
 <div class="modal hide" id="dk" role="dialog" aria-modal="true" aria-labelledby="dkT">
   <div class="mbox">
     <h2 id="dkT">Điều khoản dữ liệu</h2>
@@ -204,10 +228,10 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 const API_URL = 'https://script.google.com/macros/s/AKfycbwY-uxMAGrBs9ZIQjAW_soezRHG3c3z26JvlLfgacQFPgXcsNlzjIe_aN1maPsAu3hwDQ/exec';
 const PAGE = 'https://m.me/Vclstudios25';
 
-/* Nhóm gói. giam:true = được giảm theo hạng thẻ (dịch vụ thu âm, tab Danh mục mục 5). Cưới/DN và beat không giảm. */
+/* Nhóm gói. giam:true = được giảm theo hạng thẻ (dịch vụ thu âm + làm beat, tab Danh mục mục 5, đổi 18/12). Cưới/DN không giảm. */
 const NHOM = [
   {id:'canhan', ten:'Thu âm dự án cá nhân', ma:['coverdemo','tieuchuan','phathanh','premium'], giam:true},
-  {id:'beat',   ten:'Làm beat',             ma:['beatcover','beatoriginal'], giam:false},
+  {id:'beat',   ten:'Làm beat',             ma:['beatcover','beatoriginal'], giam:true},
   {id:'phong',  ten:'Dịch vụ phòng thu',    ma:['rawvocal','thuephong','mixing'], giam:true}
 ];
 const NHOM_LINK = [
@@ -219,9 +243,22 @@ const MO_TA = {
   tieuchuan:'90 phút · tặng 2 video viral · sửa 2 lần', phathanh:'120 phút · chỉnh phô thủ công · sửa 3 lần',
   premium:'2 buổi × 120 phút · trọn gói phát hành', rawvocal:'60 phút · có kỹ sư bấm · nhận file giọng thô',
   thuephong:'60 phút · tự vận hành phòng', mixing:'Gửi file online · trả bài 3–5 ngày · sửa 3 lần',
-  beatcover:'Làm lại beat theo bài gốc · sửa 3 lần', beatoriginal:'Beat sáng tác riêng · sửa 3 lần',
+  beatcover:'Đánh lại beat YouTube hoặc beat dễ · sửa 3 lần', beatoriginal:'Beat sáng tác mới hoàn toàn, hoặc đánh lại beat khó · sửa 3 lần',
   loihen:'30 phút · giọng làm mượt', doita:'90 phút · kỹ sư kèm hát · video 4K hậu trường',
   kyniem:'120 phút · chỉnh giọng thủ công · ảnh bìa riêng', trondoi:'180 phút · video lời + clip đôi · nhạc nền hát live ở tiệc'
+};
+/* Chi tiết trong popup (theo tab Gói dịch vụ của Lịch Thu) */
+const CHI_TIET = {
+  coverdemo:{ds:['Thu cover hoặc demo, 1 buổi 60 phút','Tặng 1 clip ngắn quay trong buổi thu','Sửa 1 lần','Trả bài sau 3 ngày'],coc:99000},
+  tieuchuan:{ds:['1 buổi thu 90 phút','Tặng 2 video viral quay trong buổi','Sửa 2 lần','Trả bài sau 3 ngày'],coc:499000},
+  phathanh:{ds:['1 buổi thu 120 phút','Chỉnh phô (tune) thủ công từng câu','Sửa 3 lần','Trả bài sau 3–5 ngày'],coc:499000},
+  premium:{ds:['2 buổi thu, mỗi buổi 120 phút','Trọn gói phát hành','Trả bài sau 3–5 ngày'],coc:999000},
+  rawvocal:{ds:['1 buổi 60 phút, có kỹ sư bấm thu','Nhận file giọng thô (chưa xử lý) sau buổi thu'],coc:299000,tra:true},
+  thuephong:{ds:['Thuê phòng 60 phút','Bạn tự vận hành phòng và thiết bị'],coc:199000,tra:true},
+  mixing:{ds:['Không cần đến phòng thu, gửi file online','Gửi demo ngày thứ 3, trả bài sau 3–5 ngày','Sửa 3 lần'],coc:899000,tra:true,
+    hd:['Tạo 1 thư mục Google Drive, đặt tên theo nghệ danh + tên bài','Vocal: mỗi track 1 file WAV, xuất từ đầu bài (khớp với beat)','Beat: file WAV hoặc MP3 bản dùng để thu','Yêu cầu: ghi chú mong muốn + link bài tham khảo (nếu có)','Bật chia sẻ "Bất kỳ ai có đường liên kết", gửi link khi nhắn đặt lịch']},
+  beatcover:{ds:['Đánh lại beat từ YouTube hoặc beat dễ','Trả beat sau 3 ngày, sửa 3 lần'],coc:999000},
+  beatoriginal:{ds:['Beat sáng tác mới hoàn toàn, sáng tạo theo ý bạn','Hoặc đánh lại beat khó','Trả beat sau 3 ngày, sửa 3 lần'],coc:999000}
 };
 /* Gói doanh nghiệp: cùng gói với cưới nhưng tên và mô tả riêng */
 const DN = {
@@ -238,7 +275,7 @@ const GIA = {
   beatoriginal:['Beat Original',2999000], loihen:['Gói Lời Hẹn',399000], doita:['Gói Đôi Ta',849000],
   kyniem:['Gói Kỷ Niệm',1449000], trondoi:['Gói Trọn Đời',2999000]
 };
-let THE=null, nhomDangMo=null;
+let THE=null, nhomDangMo=null; const GOI_MO={};
 /* Quà mở thẻ: đơn đầu giảm 15% (trải nghiệm hạng Băng Dính) cho gói thu từ 849k và làm beat. Hết khi có buổi đã thanh toán sau ngày đăng ký (Apps Script bỏ cột Quà). */
 const QUA_PCT=15, QUA_TU=849000;
 const duocQua=(nh,gia)=>!!(THE&&THE.qua)&&((nh.giam&&gia>=QUA_TU)||nh.id==='beat');
@@ -255,9 +292,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const khongDau=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
 const HANG={
   member:{ten:'Thành viên',tu:'0đ',ql:['Voucher quay lại theo từng gói','Lên video kênh VCL, có tag bạn']},
-  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm','Tặng artwork 500k khi book combo thu âm + phát hành']},
-  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm','Collab IG, TikTok, Facebook của VCL','Tặng MV lyric 1,5 triệu khi book combo phát hành + beat']},
-  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm','Tặng MV lyric 1,5 triệu + artwork 500k khi book combo thu âm + làm beat','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất']}
+  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm, làm beat','Tặng Artwork (trị giá 500.000đ) khi book combo thu âm + làm beat + phát hành']},
+  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm, làm beat','Collab IG, TikTok, Facebook của VCL','Tặng MV lyric (trị giá 1.500.000đ) khi book combo phát hành + beat']},
+  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm, làm beat','Tặng MV lyric (trị giá 1.500.000đ) + Artwork (trị giá 500.000đ) khi book combo thu âm + làm beat','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất']}
 };
 const liQL=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 const lop=h=>{h=khongDau(h);return h.startsWith('bang dinh')?'t-bangdinh':h.startsWith('chim ung')?'t-chimung':h.startsWith('bo ket')?'t-boket':'t-member'};
@@ -290,14 +327,31 @@ function veGia(id){
     const ai = THE ? ` (${THE.ten}, hạng ${THE.hangAD})` : '';
     const goc = nh.id==='dn' && DN[ma] ? ` (gói ${GIA[ma][0]})` : '';
     const msg = `Mình muốn đặt ${ten}${goc} – ${nh.ten}, ${pct?`giá thẻ ${tien(moi)} (${qua?'quà mở thẻ ':'đã '}giảm ${pct}%)`:`giá ${tien(gia)}`}${ai}. VCL xếp lịch giúp mình nhé!`;
-    return `<a class="pk" href="${PAGE}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">
+    GOI_MO[ma]={ten,moTa,gia,moi,pct,qua,msg,nh:nh.id};
+    return `<button type="button" class="pk" data-ma="${ma}">
       ${pct?`<span class="tag">-${pct}%</span>`:''}
       <div class="nm">${esc(ten)}</div><div class="ds">${esc(moTa)}</div>
-      <div class="pr"><span class="now">${tien(moi)}</span>${pct?`<span class="old">${tien(gia)}</span>`:''}</div>
-      </a>`;
+      <div class="pr"><span class="now">${tien(moi)}</span>${pct?`<span class="old">${tien(gia)}</span>`:''}<span class="xem">Xem chi tiết ›</span></div>
+      </button>`;
   }).join('');
+  $('dsGoi').querySelectorAll('.pk').forEach(b=>b.onclick=()=>moGoi(b.dataset.ma));
   $('bTuVan').href = PAGE+'?text='+encodeURIComponent(`Mình cần tư vấn thêm về ${nh.ten.toLowerCase()}.`);
 }
+
+function moGoi(ma){
+  const g=GOI_MO[ma]; if(!g) return; const ct=CHI_TIET[ma]||{ds:[g.moTa]};
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  let msg=g.msg; if(ma==='mixing') msg=msg.replace('VCL xếp lịch giúp mình nhé!','Link Drive file của mình: ');
+  $('gTen').textContent=g.ten;
+  $('gGia').innerHTML=`<span class="now">${tien(g.moi)}</span>${g.pct?`<span class="old">${tien(g.gia)}</span><span class="tag2">${g.qua?'Quà mở thẻ ':''}-${g.pct}%</span>`:''}`;
+  $('gDs').innerHTML=li(ct.ds);
+  $('gHd').innerHTML=ct.hd?`<h3>Gửi file cho VCL</h3><ol>${li(ct.hd)}</ol>`:'';
+  $('gCoc').textContent=ct.coc?(ct.tra?`Thanh toán ${tien(ct.coc)} khi đặt.`:`Cọc ${tien(ct.coc)} khi đặt lịch, phần còn lại trả sau buổi thu.`):'';
+  $('gDat').href=PAGE+'?text='+encodeURIComponent(msg);
+  $('gDat').textContent=ma==='mixing'?'Đặt mixing, gửi link Drive':'Đặt lịch ngay';
+  $('goi').classList.remove('hide'); $('gDat').focus();
+}
+function dongGoi(){$('goi').classList.add('hide')}
 
 /* ---------- Tra thẻ ---------- */
 $('f').onsubmit = async e=>{
@@ -321,7 +375,7 @@ function hienThe(t){
   if(t.qua){
     $('theAnh').className='vcard t-qua';
     $('aHang').innerHTML = 'Quà mở thẻ<br><small>GIẢM 15% ĐƠN ĐẦU</small>';
-    $('aQuyen').innerHTML = liQL(['Trải nghiệm hạng cao nhất cho đơn đầu','Áp dụng gói thu từ 849k và làm beat'].concat(hk==='member'?[]:H.ql.slice(0,1)));
+    $('aQuyen').innerHTML = liQL(['Giảm 15% đơn đầu tiên (gói thu từ 849k, làm beat)','Tặng Artwork, trị giá 500.000đ','Tặng MV lyric, trị giá 1.500.000đ','Áp dụng quà tặng khi book combo thu âm + làm beat'].concat(hk==='member'?[]:H.ql.slice(0,1)));
   } else {
     $('theAnh').className='vcard '+lop(t.hangAD);
     $('aHang').innerHTML = esc(t.hangAD)+'<br>'+(t.giam?`<small>GIẢM ${t.giam}%</small>`:'<small>MEMBER</small>');
@@ -365,7 +419,8 @@ document.getElementById('xemDK').onclick=e=>{e.preventDefault();moDK()};
 document.getElementById('dkOk').onclick=()=>{document.getElementById('dongY').checked=true;document.getElementById('err').textContent='';dongDK()};
 document.getElementById('dkHuy').onclick=dongDK;
 dkEl.onclick=e=>{if(e.target===dkEl)dongDK()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')dongDK()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){dongDK();dongGoi()}});
+$('gDong').onclick=dongGoi; $('gDong2').onclick=dongGoi; $('goi').onclick=e=>{if(e.target.id==='goi')dongGoi()};
 </script>
 </body>
 </html>
