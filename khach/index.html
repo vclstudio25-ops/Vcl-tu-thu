@@ -136,6 +136,23 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 .gios p{grid-column:1/-1;margin:6px 0}
 .giuok{background:var(--ink);color:#fff;padding:10px 12px;font-size:14.5px;margin:0 0 12px;text-align:center}
 .giuok b{color:var(--acc)}
+.khoi{margin-top:40px}
+.khoi>h2.tk,.khoiGia>h2{border-top:3px solid var(--ink);padding-top:14px}
+.khoiGia{margin-top:56px}
+.combo .cbT{font:400 clamp(34px,10vw,46px)/.95 var(--hd);text-transform:uppercase;letter-spacing:.01em;margin:6px 0 12px}
+.combo .cbG{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.combo .cbG .now{font:400 40px/1 var(--hd);color:var(--acc)}
+.combo .cbG .old{font:700 15px var(--mono);color:#bbb;text-decoration:line-through}
+.combo .cbQ{margin-top:12px;background:var(--acc);color:#fff;padding:10px 12px;font:400 22px/1.1 var(--hd);text-transform:uppercase;letter-spacing:.02em;transform:rotate(-1deg)}
+.combo .cbQ b{font-weight:400;color:#121212;background:#fff;padding:0 6px}
+.combo .cbQ small{display:block;font:700 11.5px var(--mono);letter-spacing:.04em;margin-top:6px;text-transform:none}
+.combo .cbX{display:block;text-align:right;margin-top:12px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.gkhoi{margin:14px 0;padding:12px 14px;background:#fff;border:1.5px solid var(--line)}
+.gkhoi h3{margin:0 0 6px;font:400 20px var(--hd);text-transform:uppercase;letter-spacing:.03em}
+.gkhoi .gds{margin:0;padding-left:18px}
+.tt .dong2{display:grid!important;grid-template-columns:1fr auto;align-items:center;row-gap:2px}
+.tt .dong2 span{grid-column:1/-1;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tt .dong2 b{white-space:nowrap;word-break:normal!important;font-size:clamp(13px,4.2vw,16px);overflow:hidden;text-overflow:ellipsis}
 .xinchao{font-size:14px;margin:0 0 8px}
 .pk .xem{margin-left:auto;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .gmodal{align-items:center!important;background:rgba(18,18,18,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px}
@@ -211,7 +228,9 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
   </div>
   </div>
   <div class="qlbox"><ul id="aQuyen"></ul></div>
-  <p class="mute" id="kHangDai" style="margin-top:10px"></p>
+  <div class="khoi">
+  <h2 class="tk">Chi tiêu của bạn</h2>
+  <p class="mute" id="kHangDai" style="margin-top:0"></p>
   <div class="stats">
     <div class="stat"><b id="kTong"></b><span>Tổng chi tiêu</span></div>
     <div class="stat"><b id="kThieu"></b><span>Còn thiếu để lên hạng</span></div>
@@ -221,16 +240,19 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <table id="kLich"></table>
     <p class="mute" id="kCapNhat"></p>
   </details>
+  </div>
 </div>
 
 <!-- ============ BẢNG GIÁ ============ -->
 <div id="vGia" class="hide">
-  <h2 style="margin-top:22px" id="giaTieuDe">Bảng giá dành cho bạn</h2>
-  <div id="comboBox"></div>
+  <div id="comboBox" class="khoi"></div>
+  <div class="khoi khoiGia">
+  <h2 id="giaTieuDe">Bảng giá dành cho bạn</h2>
   <div class="chips" id="chips"></div>
   <p class="hint">Bấm vào gói để xem chi tiết và đặt lịch ngay.</p>
   <div class="banner hide" id="giamBanner"></div>
   <div id="dsGoi"></div>
+  </div>
   <div class="foot">
     <p class="mute">Giá cho 1 bài.</p>
     <a class="btn alt" id="bTuVan" href="https://m.me/Vclstudios25" target="_blank" rel="noopener">Cần tư vấn thêm? Nhắn VCL</a>
@@ -244,8 +266,8 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <div id="gCT">
     <div id="gTag"></div>
     <div class="gpr" id="gGia"></div>
-    <ul class="gds" id="gDs"></ul>
-    <div id="gQua"></div>
+    <div class="gkhoi"><h3>Gói gồm</h3><ul class="gds" id="gDs"></ul></div>
+    <div id="gQua" class="gkhoi"></div>
     <div id="gHd"></div>
     <p class="mute" id="gCoc"></p>
     <button type="button" class="btn" id="gDat">Đặt lịch ngay</button>
@@ -391,9 +413,14 @@ function veCombo(){
   const ai=THE?` (${THE.ten}, hạng ${THE.hangAD})`:'';
   const msg=`Mình muốn đặt ${COMBO.ten} (Gói Phát hành + Beat Original), ${pct?`giá thẻ ${tien(moi)} (${qua?'quà mở thẻ ':'đã '}giảm ${pct}%)`:`giá ${tien(gia)}`}${ai}.`;
   GOI_MO.combo={ten:COMBO.ten,moTa:COMBO.moTa,gia,moi,pct,qua,msg,nh:'combo'};
-  $('comboBox').innerHTML=`<button type="button" class="pk combo" data-ma="combo"><span class="lb">Combo đề xuất</span>
-    ${pct?`<span class="tag">-${pct}%</span>`:''}<div class="nm">${esc(COMBO.ten)}</div><div class="ds">${esc(COMBO.moTa)}</div>
-    <div class="pr"><span class="now">${tien(moi)}</span>${pct?`<span class="old">${tien(gia)}</span>`:''}<span class="xem">Xem chi tiết ›</span></div></button>`;
+  const tongQua=CHI_TIET.phathanh.qua.reduce((t,q)=>t+q[1],0)+quaCombo().reduce((t,q)=>t+q[1],0);
+  const pt=Math.round(tongQua*100/moi);
+  $('comboBox').innerHTML=`<button type="button" class="pk combo" data-ma="combo">
+    <span class="lb">Combo đề xuất</span>${pct?`<span class="tag">-${pct}%</span>`:''}
+    <div class="cbT">Combo thu âm<br>+ làm beat</div>
+    <div class="cbG"><span class="now">${tien(moi)}</span>${pct?`<span class="old">${tien(gia)}</span>`:''}</div>
+    <div class="cbQ">Tặng quà tới <b>${tien(tongQua)}</b><small>Quà ≈ ${pt}% số tiền bạn trả</small></div>
+    <span class="cbX">Xem chi tiết ›</span></button>`;
   $('comboBox').querySelector('.pk').onclick=()=>moGoi('combo');
 }
 
@@ -449,11 +476,12 @@ function moGoi(ma){
     const tong=dsQua.reduce((t,q)=>t+q[1],0);
     $('gQua').innerHTML=`<h3>Quà tặng kèm</h3><ul class="gqua">${dsQua.map(q=>`<li><span>${esc(q[0])}</span><b>${tien(q[1])}</b></li>`).join('')}</ul>${dsQua.length>1?`<p class="gtong">Tổng quà trị giá <b>${tien(tong)}</b></p>`:''}`;
   } else $('gQua').innerHTML='';
+  $('gQua').classList.toggle('hide',!$('gQua').innerHTML);
   $('gHd').innerHTML=ct.hd?`<h3>Gửi file cho VCL</h3><ol>${li(ct.hd)}</ol>`:'';
-  $('gCoc').textContent=!ct.coc?'':ct.tra?`Thanh toán ${tien(ct.coc)} khi đặt.`:ct.combo?`Cọc ${tien(ct.coc)} (Phát hành ${tien(CHI_TIET.phathanh.coc)} + Beat Original ${tien(CHI_TIET.beatoriginal.coc)}). Phần thu âm trả nốt sau buổi thu, phần beat trả nốt sau khi nghe demo đầu tiên.`:ct.beat?`Cọc trước ${tien(ct.coc)}, phần còn lại trả sau khi nghe demo đầu tiên.`:`Cọc ${tien(ct.coc)} khi đặt lịch, phần còn lại trả sau buổi thu.`;
+  $('gCoc').textContent=!ct.coc?'':ct.tra?`Thanh toán ${tien(ct.coc)} khi đặt.`:ct.combo?`Cọc trước ${tien(ct.coc)} (một nửa). Phần còn lại thanh toán sau khi nghe demo đầu tiên của beat.`:ct.beat?`Cọc trước ${tien(ct.coc)}, phần còn lại trả sau khi nghe demo đầu tiên.`:`Cọc ${tien(ct.coc)} khi đặt lịch, phần còn lại trả sau buổi thu.`;
   const soTien=ct.tra?g.moi:(ct.coc||g.moi);
   const sdt=(localStorage.getItem('vcl_sdt')||$('sdt').value||'').replace(/\D/g,'');
-  const nd=['VCL',MA_CK[ma]||ma.toUpperCase(),maHang(),sdt].filter(Boolean).join(' ');
+  const nd=['VCL',MA_CK[ma]||ma.toUpperCase(),maHang(),sdt].filter(Boolean).join('');
   GOI_MO._tt={ma,soTien,nd,msg};
   $('gDat').textContent=ct.tra?'Đặt ngay':'Đặt lịch ngay';
   $('gCT').classList.remove('hide'); $('gTT').classList.add('hide'); $('gLich').classList.add('hide'); $('ttGiu').classList.add('hide'); $('gNote').classList.add('hide');
@@ -469,6 +497,7 @@ function moThanhToan(giu){
   const lich=giu&&giu.gio?` Lịch ${giu.gio} ngày ${giu.ngay}.`:'';
   if(giu&&giu.gio){ $('ttGiu').innerHTML=`VCL đã giữ <b>${esc(giu.gio)} · ${esc(giu.ngay)}</b> cho bạn trong ${giu.giuPhut||30} phút.<br>Đặt cọc để bên mình chốt lịch cho bạn nhé.`; $('ttGiu').classList.remove('hide'); }
   else if(giu){ $('ttGiu').innerHTML='VCL đã ghi đơn của bạn. Chuyển khoản để VCL bắt đầu làm nhé.'; $('ttGiu').classList.remove('hide'); }
+  if(giu&&giu.test){ $('ttGiu').innerHTML+='<br><small>(Tài khoản test: không ghi vào lịch thật)</small>'; }
   t.bill=`${t.msg}${lich} Mình đã chuyển khoản ${tien(t.soTien)}, nội dung "${t.nd}". Bill gửi kèm ảnh dưới đây.`;
   $('gBill').href=PAGE+'?text='+encodeURIComponent(t.bill);
   $('gCT').classList.add('hide'); $('gLich').classList.add('hide'); $('gTT').classList.remove('hide');
