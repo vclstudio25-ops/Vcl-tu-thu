@@ -455,7 +455,7 @@ function moGoi(ma){
   const sdt=(localStorage.getItem('vcl_sdt')||$('sdt').value||'').replace(/\D/g,'');
   const nd=['VCL',MA_CK[ma]||ma.toUpperCase(),maHang(),sdt].filter(Boolean).join(' ');
   GOI_MO._tt={ma,soTien,nd,msg};
-  $('gDat').textContent=(ct.tra?'Đặt ngay · chuyển khoản ':'Đặt lịch ngay · chuyển cọc ')+tien(soTien);
+  $('gDat').textContent=ct.tra?'Đặt ngay':'Đặt lịch ngay';
   $('gCT').classList.remove('hide'); $('gTT').classList.add('hide'); $('gLich').classList.add('hide'); $('ttGiu').classList.add('hide'); $('gNote').classList.add('hide');
   $('goi').classList.remove('hide'); document.body.style.overflow='hidden'; $('goi').querySelector('.gbox').scrollTop=0;
 }
@@ -467,7 +467,7 @@ function moThanhToan(giu){
   $('ttTien').textContent=tien(t.soTien); $('ttND').textContent=t.nd;
   $('ttQR').src=`https://img.vietqr.io/image/${TK.bin}-${TK.stk}-compact2.png?amount=${t.soTien}&addInfo=${encodeURIComponent(t.nd)}&accountName=${encodeURIComponent(TK.ten)}`;
   const lich=giu&&giu.gio?` Lịch ${giu.gio} ngày ${giu.ngay}.`:'';
-  if(giu&&giu.gio){ $('ttGiu').innerHTML=`VCL đã giữ <b>${esc(giu.gio)} · ${esc(giu.ngay)}</b> cho bạn trong ${giu.giuPhut||30} phút. Chuyển cọc để chốt lịch nhé.`; $('ttGiu').classList.remove('hide'); }
+  if(giu&&giu.gio){ $('ttGiu').innerHTML=`VCL đã giữ <b>${esc(giu.gio)} · ${esc(giu.ngay)}</b> cho bạn trong ${giu.giuPhut||30} phút.<br>Đặt cọc để bên mình chốt lịch cho bạn nhé.`; $('ttGiu').classList.remove('hide'); }
   else if(giu){ $('ttGiu').innerHTML='VCL đã ghi đơn của bạn. Chuyển khoản để VCL bắt đầu làm nhé.'; $('ttGiu').classList.remove('hide'); }
   t.bill=`${t.msg}${lich} Mình đã chuyển khoản ${tien(t.soTien)}, nội dung "${t.nd}". Bill gửi kèm ảnh dưới đây.`;
   $('gBill').href=PAGE+'?text='+encodeURIComponent(t.bill);
@@ -501,7 +501,7 @@ function veGio(){
   $('lGio').innerHTML=h||'<p class="mute">Ngày này đã kín, bạn chọn ngày khác nhé.</p>';
   $('lGio').querySelectorAll('button:not(.kin)').forEach(b=>b.onclick=()=>{chon=b.dataset.g;veGio()});
   const t=GOI_MO._tt;
-  $('lGiu').disabled=!chon; $('lGiu').textContent=chon?`Giữ ${chon} · ${ngayChon.slice(0,5)} · chuyển cọc ${tien(t.soTien)}`:'Chọn 1 giờ trống';
+  $('lGiu').disabled=!chon; $('lGiu').textContent=chon?`Giữ ${chon} · ${ngayChon.slice(0,5)} · Đặt cọc giữ lịch`:'Chọn 1 giờ trống';
 }
 async function moLich(){
   $('gCT').classList.add('hide'); $('gLich').classList.remove('hide'); $('lErr').textContent=''; chon=null;
