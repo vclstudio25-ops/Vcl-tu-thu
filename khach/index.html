@@ -75,9 +75,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .quaNho b{color:var(--acc)}
 .hero{margin:4px 4px 0}
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.tiers button{cursor:pointer;background:var(--c);color:#fff;border:1.5px solid var(--line);border-radius:2px;padding:10px 4px;text-align:center;font:400 15px/1.1 var(--hd);letter-spacing:.03em;text-transform:uppercase;opacity:.55;transition:opacity .15s,transform .15s}
-.tiers button.on{opacity:1;box-shadow:3px 3px 0 var(--ink);transform:translateY(-2px)}
-.tiers button.t-bangdinh{color:var(--gold)}
+.tiers button{cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:2px;padding:10px 4px;text-align:center;font:400 15px/1.1 var(--hd);letter-spacing:.03em;text-transform:uppercase;transition:background .15s,transform .15s}
+.tiers button.on{background:var(--c);color:#fff;box-shadow:3px 3px 0 var(--ink);transform:translateY(-2px)}
+.tiers button.t-bangdinh.on{color:var(--gold)}
 .cap{font:700 11px var(--mono);letter-spacing:.06em;color:var(--mute);text-align:center;margin-top:8px;text-transform:uppercase}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .stat{background:var(--card);border:1.5px solid var(--line);border-radius:2px;padding:10px 12px}
@@ -245,9 +245,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const khongDau=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
 const HANG={
   member:{ten:'Thành viên',tu:'0đ',ql:['Voucher quay lại theo từng gói','Lên video kênh VCL, có tag bạn']},
-  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm','Tặng 1 bản demo','Ưu tiên nhận ưu đãi mới']},
-  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm','Tặng 2 demo, +1 demo/tháng khi book','Collab IG, TikTok, Facebook của VCL','Cọc tối đa 500k, ưu tiên xếp lịch']},
-  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm','Tặng 3 demo, thêm demo mỗi lần book','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất, ghim Nghệ sĩ VCL']}
+  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm','Tặng artwork 500k khi book combo thu âm + phát hành']},
+  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm','Collab IG, TikTok, Facebook của VCL','Tặng MV lyric 1,5 triệu khi book combo phát hành + beat']},
+  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm','Tặng MV lyric 1,5 triệu + artwork 500k khi book combo thu âm + làm beat','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất']}
 };
 const liQL=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 const lop=h=>{h=khongDau(h);return h.startsWith('bang dinh')?'t-bangdinh':h.startsWith('chim ung')?'t-chimung':h.startsWith('bo ket')?'t-boket':'t-member'};
@@ -341,7 +341,7 @@ function demoHang(k){
   document.querySelectorAll('#dTiers button').forEach(x=>x.classList.toggle('on',x.dataset.h===k));
   $('demo').className='vcard t-'+k;
   $('dHang').innerHTML=esc(H.ten)+'<br><small>'+(H.g?'GIẢM '+H.g+'%':'MEMBER')+'</small>';
-  $('dQuyen').innerHTML=liQL(H.ql)+`<li class="ql2" style="list-style:none">TỪ ${H.tu} TỔNG CHI</li>`;
+  $('dQuyen').innerHTML=liQL(H.ql)+`<li class="ql2">TỪ ${H.tu}${H.g?' · QUÀ LÊN HẠNG TẶNG 1 LẦN':' TỔNG CHI'}</li>`;
 }
 document.querySelectorAll('#dTiers button').forEach(b=>b.onclick=()=>demoHang(b.dataset.h));
 demoHang('member');
