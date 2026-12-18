@@ -354,8 +354,6 @@ function veGia(id){
   $('bTuVan').href = PAGE+'?text='+encodeURIComponent(`Mình cần tư vấn thêm về ${nh.ten.toLowerCase()}.`);
 }
 
-const TRONG_APP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|MESSENGER|Instagram/i.test(navigator.userAgent);
-const PAGE_ID='880999968427418';
 function moGoi(ma){
   const g=GOI_MO[ma]; if(!g) return; const ct=CHI_TIET[ma]||{ds:[g.moTa]};
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
@@ -375,15 +373,10 @@ function moGoi(ma){
   $('gNote').classList.add('hide');
   $('goi').classList.remove('hide'); document.body.style.overflow='hidden'; $('goi').querySelector('.gbox').scrollTop=0;
 }
-/* Trong trình duyệt của Messenger/Facebook/Instagram, link m.me không tự mở app: copy tin nhắn, thử mở thẳng app, rồi hướng dẫn quay lại chat */
-$('gDat').addEventListener('click',e=>{
-  if(!TRONG_APP) return;
-  e.preventDefault();
+/* Nút đặt lịch là link m.me có sẵn tin nhắn, giống nút "Cần tư vấn thêm": bấm là mở Messenger với tin điền sẵn. Copy thêm tin để dán nếu máy không điền sẵn. */
+$('gDat').addEventListener('click',()=>{
   const msg=$('gDat').dataset.msg||'';
   try{navigator.clipboard&&navigator.clipboard.writeText(msg)}catch(x){}
-  $('gNote').innerHTML='Đã copy tin nhắn đặt lịch. Bấm <b>X</b> hoặc <b>Xong</b> ở góc trên để quay lại chat với VCL, rồi dán và gửi.';
-  $('gNote').classList.remove('hide');
-  location.href='fb-messenger://user-thread/'+PAGE_ID;
 });
 function dongGoi(){$('goi').classList.add('hide');document.body.style.overflow=''}
 
