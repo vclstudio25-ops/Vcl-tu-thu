@@ -123,6 +123,19 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 .tt .dong2 b{font-family:var(--mono);word-break:break-all}
 .tt .cp{flex:none;font:700 11px var(--mono);text-transform:uppercase;border:1.5px solid var(--ink);background:#fff;padding:4px 8px;cursor:pointer}
 .tt ol{margin:10px 0 0;padding-left:20px;font-size:14px}
+.lich{margin-top:6px}
+.lich h3{margin:0 0 4px}
+.ngays{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.ngays button{flex:none;min-width:62px;padding:6px 8px;border:1.5px solid var(--ink);background:#fff;font:700 12px/1.2 var(--mono);text-transform:uppercase;cursor:pointer}
+.ngays button small{display:block;font-size:15px}
+.ngays button.on{background:var(--ink);color:#fff}
+.gios{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
+.gios button{padding:9px 0;border:1.5px solid var(--ink);background:#fff;font:700 14px var(--mono);cursor:pointer}
+.gios button.kin{background:#e4e4e4;color:#9a9a9a;border-color:#cfcfcf;text-decoration:line-through;cursor:not-allowed}
+.gios button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.gios p{grid-column:1/-1;margin:6px 0}
+.giuok{background:var(--ink);color:#fff;padding:10px 12px;font-size:14.5px;margin:0 0 12px;text-align:center}
+.giuok b{color:var(--acc)}
 .xinchao{font-size:14px;margin:0 0 8px}
 .pk .xem{margin-left:auto;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .gmodal{align-items:center!important;background:rgba(18,18,18,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px}
@@ -237,7 +250,16 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
     <p class="mute" id="gCoc"></p>
     <button type="button" class="btn" id="gDat">Đặt lịch ngay</button>
     </div>
+    <div class="lich hide" id="gLich">
+      <h3>Chọn giờ thu</h3>
+      <p class="mute" style="margin:0 0 8px">Ô trắng là giờ còn trống, ô xám gạch là đã có lịch.</p>
+      <div class="ngays" id="lNgay"></div>
+      <div class="gios" id="lGio"><p class="mute">Đang tải lịch…</p></div>
+      <div class="err" id="lErr" role="alert"></div>
+      <button type="button" class="btn" id="lGiu" disabled>Chọn 1 giờ trống</button>
+    </div>
     <div class="tt hide" id="gTT">
+      <p class="giuok hide" id="ttGiu"></p>
       <h3>Quét mã để chuyển khoản giữ lịch</h3>
       <img id="ttQR" alt="Mã QR chuyển khoản VCL Studios">
       <div class="dong2"><span>Số tiền</span><b id="ttTien"></b><button type="button" class="cp" data-cp="tien">Copy</button></div>
@@ -251,9 +273,7 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
       </ol>
       <a class="btn" id="gBill" href="#" target="_blank" rel="noopener" style="margin-top:12px">Đã chuyển · Gửi bill qua Messenger</a>
       <p class="gnote hide" id="gNote"></p>
-      <button type="button" class="lnk" id="gLai">‹ Xem lại chi tiết gói</button>
     </div>
-    <button type="button" class="lnk" id="gDong2">Xem gói khác</button>
   </div>
 </div>
 <div class="modal hide" id="dk" role="dialog" aria-modal="true" aria-labelledby="dkT">
@@ -330,12 +350,15 @@ const GIA = {
   kyniem:['Gói Kỷ Niệm',1449000], trondoi:['Gói Trọn Đời',2999000]
 };
 let THE=null, nhomDangMo=null; const GOI_MO={};
+/* Thời lượng 1 buổi (phút); 0 = không cần giờ phòng (beat, mixing). Lấy từ tab Gói dịch vụ qua ?a=gia */
+const PHUT={cover:60,tieuchuan:90,phathanh:120,premium:120,rawvocal:60,thuephong:60,mixing:0,beatcover:0,beatoriginal:0};
+const phutGoi=ma=>ma==='combo'?PHUT.phathanh:ma==='coverdemo'?PHUT.cover:(PHUT[ma]||0);
 /* Quà mở thẻ: đơn đầu giảm 15% (trải nghiệm hạng Băng Dính) cho gói thu từ 849k và làm beat. Hết khi có buổi đã thanh toán sau ngày đăng ký (Apps Script bỏ cột Quà). */
 const QUA_PCT=15, QUA_TU=849000;
 const duocQua=(nh,gia)=>!!(THE&&THE.qua)&&((nh.giam&&gia>=QUA_TU)||nh.id==='beat');
 fetch(API_URL+'?a=gia').then(r=>r.json()).then(j=>{
   if(!j.ok||!j.goi) return;
-  j.goi.forEach(g=>{ const n=Number(String(g.gia).replace(/\D/g,'')); if(g.ma&&n) GIA[g.ma]=[g.ten.replace(/\s*\(cưới \/ DN\)/,''),n]; });
+  j.goi.forEach(g=>{ const n=Number(String(g.gia).replace(/\D/g,'')); if(g.ma&&n) GIA[g.ma]=[g.ten.replace(/\s*\(cưới \/ DN\)/,''),n]; if(g.ma&&g.phut!==undefined) PHUT[g.ma]=Number(g.phut)||0; });
   if(GIA.cover) GIA.coverdemo=['Gói thu Cover / Demo',GIA.cover[1]];
   if(nhomDangMo) veGia(nhomDangMo);
   if(THE) veCombo();
@@ -433,22 +456,79 @@ function moGoi(ma){
   const nd=['VCL',MA_CK[ma]||ma.toUpperCase(),maHang(),sdt].filter(Boolean).join(' ');
   GOI_MO._tt={ma,soTien,nd,msg};
   $('gDat').textContent=(ct.tra?'Đặt ngay · chuyển khoản ':'Đặt lịch ngay · chuyển cọc ')+tien(soTien);
-  $('gCT').classList.remove('hide'); $('gTT').classList.add('hide'); $('gNote').classList.add('hide');
+  $('gCT').classList.remove('hide'); $('gTT').classList.add('hide'); $('gLich').classList.add('hide'); $('ttGiu').classList.add('hide'); $('gNote').classList.add('hide');
   $('goi').classList.remove('hide'); document.body.style.overflow='hidden'; $('goi').querySelector('.gbox').scrollTop=0;
 }
 /* Đặt lịch = chuyển khoản trước (QR VietQR có sẵn số tiền + nội dung VCL <SĐT> <mã gói>), rồi gửi bill qua Messenger */
 const DI_DONG=/Android|iPhone|iPad|iPod|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
 function copyChu(t){try{if(navigator.clipboard)return navigator.clipboard.writeText(t)}catch(x){} const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){} a.remove();}
-$('gDat').addEventListener('click',()=>{
+function moThanhToan(giu){
   const t=GOI_MO._tt; if(!t) return;
   $('ttTien').textContent=tien(t.soTien); $('ttND').textContent=t.nd;
   $('ttQR').src=`https://img.vietqr.io/image/${TK.bin}-${TK.stk}-compact2.png?amount=${t.soTien}&addInfo=${encodeURIComponent(t.nd)}&accountName=${encodeURIComponent(TK.ten)}`;
-  const bill=`${t.msg} Mình đã chuyển khoản ${tien(t.soTien)}, nội dung "${t.nd}". Bill gửi kèm ảnh dưới đây.`;
-  t.bill=bill; $('gBill').href=PAGE+'?text='+encodeURIComponent(bill);
-  $('gCT').classList.add('hide'); $('gTT').classList.remove('hide');
+  const lich=giu&&giu.gio?` Lịch ${giu.gio} ngày ${giu.ngay}.`:'';
+  if(giu&&giu.gio){ $('ttGiu').innerHTML=`VCL đã giữ <b>${esc(giu.gio)} · ${esc(giu.ngay)}</b> cho bạn trong ${giu.giuPhut||30} phút. Chuyển cọc để chốt lịch nhé.`; $('ttGiu').classList.remove('hide'); }
+  else if(giu){ $('ttGiu').innerHTML='VCL đã ghi đơn của bạn. Chuyển khoản để VCL bắt đầu làm nhé.'; $('ttGiu').classList.remove('hide'); }
+  t.bill=`${t.msg}${lich} Mình đã chuyển khoản ${tien(t.soTien)}, nội dung "${t.nd}". Bill gửi kèm ảnh dưới đây.`;
+  $('gBill').href=PAGE+'?text='+encodeURIComponent(t.bill);
+  $('gCT').classList.add('hide'); $('gLich').classList.add('hide'); $('gTT').classList.remove('hide');
   $('goi').querySelector('.gbox').scrollTop=0;
+}
+const khach=()=>({sdt:localStorage.getItem('vcl_sdt')||$('sdt').value.trim(),ten:localStorage.getItem('vcl_ten')||$('ten').value.trim()});
+async function datLich(ngay,gio){
+  const t=GOI_MO._tt, k=khach();
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'dat',sdt:k.sdt,ten:k.ten,ma:t.ma,ngay,gio,nd:t.nd})});
+  return r.json();
+}
+let LICH=null, lichLuc=0, chon=null, ngayChon=null;
+const THU=['CN','T2','T3','T4','T5','T6','T7'];
+async function taiLich(){
+  if(LICH&&Date.now()-lichLuc<60000) return LICH;
+  const j=await fetch(API_URL+'?a=lich').then(r=>r.json()); if(!j.ok) throw 0; LICH=j; lichLuc=Date.now(); return j;
+}
+function veNgay(){
+  $('lNgay').innerHTML=LICH.ngay.map((n,i)=>{const [d,m,y]=n.d.split('/');const w=new Date(+y,m-1,+d).getDay();return `<button type="button" data-i="${i}" class="${n.d===ngayChon?'on':''}">${i===0?'Hôm nay':THU[w]}<small>${d}/${m}</small></button>`}).join('');
+  $('lNgay').querySelectorAll('button').forEach(b=>b.onclick=()=>{ngayChon=LICH.ngay[+b.dataset.i].d;chon=null;veNgay();veGio()});
+}
+function veGio(){
+  const n=LICH.ngay.find(x=>x.d===ngayChon), dur=phutGoi(GOI_MO._tt.ma), hom=ngayChon===LICH.ngay[0].d;
+  let h='';
+  for(let s=LICH.mo;s+dur<=LICH.dong;s+=30){
+    const kin=(hom&&s<LICH.bayGio+LICH.toiThieu)||n.ban.some(b=>b[0]<s+dur&&s<b[1]);
+    const g=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    h+=`<button type="button" data-g="${g}" class="${kin?'kin':''}${chon===g?' on':''}" ${kin?'disabled':''}>${g}</button>`;
+  }
+  $('lGio').innerHTML=h||'<p class="mute">Ngày này đã kín, bạn chọn ngày khác nhé.</p>';
+  $('lGio').querySelectorAll('button:not(.kin)').forEach(b=>b.onclick=()=>{chon=b.dataset.g;veGio()});
+  const t=GOI_MO._tt;
+  $('lGiu').disabled=!chon; $('lGiu').textContent=chon?`Giữ ${chon} · ${ngayChon.slice(0,5)} · chuyển cọc ${tien(t.soTien)}`:'Chọn 1 giờ trống';
+}
+async function moLich(){
+  $('gCT').classList.add('hide'); $('gLich').classList.remove('hide'); $('lErr').textContent=''; chon=null;
+  $('goi').querySelector('.gbox').scrollTop=0;
+  $('lGio').innerHTML='<p class="mute">Đang tải lịch…</p>'; $('lNgay').innerHTML=''; $('lGiu').disabled=true;
+  try{ await taiLich(); if(!ngayChon||!LICH.ngay.some(x=>x.d===ngayChon)) ngayChon=LICH.ngay[0].d; veNgay(); veGio(); }
+  catch(x){ $('lGio').innerHTML='<p class="mute">Chưa tải được lịch. Bạn chuyển cọc rồi nhắn VCL chọn giờ nhé.</p>'; $('lGiu').disabled=false; $('lGiu').textContent='Chuyển cọc trước'; $('lGiu').dataset.boQua='1'; }
+}
+$('lGiu').addEventListener('click',async()=>{
+  if($('lGiu').dataset.boQua){ delete $('lGiu').dataset.boQua; moThanhToan(null); return; }
+  if(!chon) return;
+  $('lGiu').disabled=true; const cu=$('lGiu').textContent; $('lGiu').textContent='Đang giữ giờ…'; $('lErr').textContent='';
+  try{
+    const j=await datLich(ngayChon,chon);
+    if(!j.ok){ $('lErr').textContent=j.msg||'Chưa giữ được giờ.'; if(j.het){LICH=null;await taiLich();chon=null;veGio();} else {$('lGiu').disabled=false;$('lGiu').textContent=cu;} return; }
+    LICH=null; moThanhToan(j);
+  }catch(x){ $('lErr').textContent='Mạng chập chờn, bạn thử lại nhé.'; $('lGiu').disabled=false; $('lGiu').textContent=cu; }
 });
-$('gLai').onclick=()=>{$('gTT').classList.add('hide');$('gCT').classList.remove('hide')};
+$('gDat').addEventListener('click',async()=>{
+  const t=GOI_MO._tt; if(!t) return;
+  const k=khach();
+  if(!THE||!k.sdt){ moThanhToan(null); return; }
+  if(phutGoi(t.ma)>0){ moLich(); return; }
+  $('gDat').disabled=true;
+  try{ const j=await datLich('',''); moThanhToan(j.ok?j:null); }catch(x){ moThanhToan(null); }
+  finally{ $('gDat').disabled=false; }
+});
 /* Mã hạng trong nội dung CK: MT quà mở thẻ, TV, BK, CU, BD */
 function maHang(){ if(!THE) return ''; if(THE.qua) return 'MT'; return {member:'TV',boket:'BK',chimung:'CU',bangdinh:'BD'}[lop(THE.hangAD).slice(2)]||'TV'; }
 $('ttQR').addEventListener('error',()=>{$('ttQR').classList.add('hide')});
@@ -538,7 +618,7 @@ document.getElementById('dkOk').onclick=()=>{document.getElementById('dongY').ch
 document.getElementById('dkHuy').onclick=dongDK;
 dkEl.onclick=e=>{if(e.target===dkEl)dongDK()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){dongDK();dongGoi()}});
-$('gDong').onclick=dongGoi; $('gDong2').onclick=dongGoi; $('goi').onclick=e=>{if(e.target.id==='goi')dongGoi()};
+$('gDong').onclick=dongGoi; $('goi').onclick=e=>{if(e.target.id==='goi')dongGoi()};
 </script>
 </body>
 </html>
