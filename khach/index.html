@@ -113,12 +113,20 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
 .pk .old{font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:line-through}
 .pk{font:inherit;text-align:left;cursor:pointer}
 .pk .xem{margin-left:auto;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.gbox{position:relative;max-height:88vh;overflow:auto}
+.gmodal{align-items:center!important;background:rgba(18,18,18,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px}
+.gbox{position:relative;max-height:92vh;min-height:min(78vh,640px);overflow:auto;margin:0;padding:22px 20px 14px;box-shadow:6px 6px 0 var(--acc)}
+.gbox #gTen{font-size:34px;line-height:1;margin:2px 0 10px}
+#gTag .tag2{display:inline-block;font:400 22px var(--hd);letter-spacing:.04em;text-transform:uppercase;padding:4px 12px;margin-bottom:8px;background:var(--acc);color:#fff;border:1.5px solid var(--line);box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
+.gqua{list-style:none;margin:4px 0;padding:0;font-size:15px}
+.gqua li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1.5px dashed var(--soft)}
+.gqua b{font-family:var(--mono);font-size:13.5px;color:var(--acc);white-space:nowrap;flex:none}
+.gtong{margin:6px 0 0;font-weight:700}.gtong b{color:var(--acc)}
+.gnote{margin:10px 0 0;padding:10px 12px;background:var(--ink);color:#fff;font-size:14.5px;border-left:6px solid var(--acc)}
 .gbox h2{padding-right:36px}
 .gbox .dong{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;font:400 30px/1 var(--hd);cursor:pointer;color:var(--ink)}
 .gpr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
-.gpr .now{font:400 34px/1.1 var(--hd);color:var(--acc)}
-.gpr .old{font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:line-through}
+.gpr .now{font:400 48px/1.05 var(--hd);color:var(--acc)}
+.gpr .old{font-family:var(--mono);font-size:16px;color:var(--mute);text-decoration:line-through}
 .gpr .tag2{font:400 15px var(--hd);letter-spacing:.04em;padding:2px 8px;background:var(--acc);color:#fff;border:1.5px solid var(--line);transform:rotate(-2deg);text-transform:uppercase}
 .gds,.gbox ol{margin:6px 0 10px;padding-left:20px;font-size:15px}
 .gds li,.gbox ol li{margin:4px 0}
@@ -202,15 +210,18 @@ details summary{cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em;te
   </div>
 </div>
 </main>
-<div class="modal hide" id="goi" role="dialog" aria-modal="true" aria-labelledby="gTen">
+<div class="modal gmodal hide" id="goi" role="dialog" aria-modal="true" aria-labelledby="gTen">
   <div class="mbox gbox">
     <button type="button" class="dong" id="gDong" aria-label="Đóng">×</button>
     <h2 id="gTen"></h2>
+    <div id="gTag"></div>
     <div class="gpr" id="gGia"></div>
     <ul class="gds" id="gDs"></ul>
+    <div id="gQua"></div>
     <div id="gHd"></div>
     <p class="mute" id="gCoc"></p>
     <a class="btn" id="gDat" href="#" target="_blank" rel="noopener">Đặt lịch ngay</a>
+    <p class="gnote hide" id="gNote"></p>
     <button type="button" class="lnk" id="gDong2">Xem gói khác</button>
   </div>
 </div>
@@ -239,26 +250,31 @@ const NHOM_LINK = [
   {id:'dn',   ten:'Thu âm doanh nghiệp', ma:['loihen','doita','kyniem','trondoi'], giam:false}
 ];
 const MO_TA = {
-  coverdemo:'60 phút · thu cover hoặc demo · tặng 1 clip ngắn · sửa 1 lần',
-  tieuchuan:'90 phút · tặng 2 video viral · sửa 2 lần', phathanh:'120 phút · chỉnh phô thủ công · sửa 3 lần',
-  premium:'2 buổi × 120 phút · trọn gói phát hành', rawvocal:'60 phút · có kỹ sư bấm · nhận file giọng thô',
+  coverdemo:'60 phút · thu cover hoặc demo · tặng 1 video 4K · sửa 1 lần',
+  tieuchuan:'90 phút · tặng 2 video viral 4K · sửa 2 lần', phathanh:'120 phút · chỉnh phô thủ công · quà trị giá 1.400.000đ',
+  premium:'2 buổi × 120 phút · đồng hành sáng tạo · quà trị giá 2.100.000đ', rawvocal:'60 phút · có kỹ sư bấm · nhận file giọng thô',
   thuephong:'60 phút · tự vận hành phòng', mixing:'Gửi file online · trả bài 3–5 ngày · sửa 3 lần',
   beatcover:'Đánh lại beat YouTube hoặc beat dễ · sửa 3 lần', beatoriginal:'Beat sáng tác mới hoàn toàn, hoặc đánh lại beat khó · sửa 3 lần',
   loihen:'30 phút · giọng làm mượt', doita:'90 phút · kỹ sư kèm hát · video 4K hậu trường',
   kyniem:'120 phút · chỉnh giọng thủ công · ảnh bìa riêng', trondoi:'180 phút · video lời + clip đôi · nhạc nền hát live ở tiệc'
 };
 /* Chi tiết trong popup (theo tab Gói dịch vụ của Lịch Thu) */
+const VIDEO=300000; /* trị giá 1 video 4K tặng kèm */
 const CHI_TIET = {
-  coverdemo:{ds:['Thu cover hoặc demo, 1 buổi 60 phút','Tặng 1 clip ngắn quay trong buổi thu','Sửa 1 lần','Trả bài sau 3 ngày'],coc:99000},
-  tieuchuan:{ds:['1 buổi thu 90 phút','Tặng 2 video viral quay trong buổi','Sửa 2 lần','Trả bài sau 3 ngày'],coc:499000},
-  phathanh:{ds:['1 buổi thu 120 phút','Chỉnh phô (tune) thủ công từng câu','Sửa 3 lần','Trả bài sau 3–5 ngày'],coc:499000},
-  premium:{ds:['2 buổi thu, mỗi buổi 120 phút','Trọn gói phát hành','Trả bài sau 3–5 ngày'],coc:999000},
+  coverdemo:{ds:['Thu cover hoặc demo, 1 buổi 60 phút','Mix & master cơ bản','Chỉnh phô tự động','Bảo hành sửa 1 lần','Trả bài sau 3 ngày'],
+    qua:[['1 video 4K quay trong buổi thu',VIDEO]],coc:99000},
+  tieuchuan:{ds:['1 buổi thu 90 phút','Mix & master tiêu chuẩn','Chỉnh phô tự động','Bảo hành sửa 2 lần','Trả bài sau 3 ngày'],
+    qua:[['2 video viral 4K quay trong buổi thu',2*VIDEO]],coc:499000},
+  phathanh:{ds:['1 buổi thu 120 phút','Mix & master chuẩn phát hành','Chỉnh phô thủ công từng note','Bảo hành sửa 3 lần','Trả bài sau 3–5 ngày'],
+    qua:[['2 video viral 4K quay trong buổi thu',2*VIDEO],['Tư vấn adlibs / melody trong buổi thu',300000],['Sound riêng + 1 buổi tư vấn phát hành và truyền thông',500000]],coc:499000},
+  premium:{ds:['2 buổi thu, mỗi buổi 120 phút','Mix & master tinh chỉnh qua 2 buổi','Chỉnh phô thủ công từng note','Bảo hành sửa đến khi ưng','Trả bài sau 3–5 ngày'],
+    qua:[['2 video viral 4K quay trong buổi thu',2*VIDEO],['Đồng hành sáng tạo adlibs / melody cả 2 buổi',1000000],['Sound riêng + 1 buổi tư vấn phát hành và truyền thông',500000]],coc:999000},
   rawvocal:{ds:['1 buổi 60 phút, có kỹ sư bấm thu','Nhận file giọng thô (chưa xử lý) sau buổi thu'],coc:299000,tra:true},
   thuephong:{ds:['Thuê phòng 60 phút','Bạn tự vận hành phòng và thiết bị'],coc:199000,tra:true},
-  mixing:{ds:['Không cần đến phòng thu, gửi file online','Gửi demo ngày thứ 3, trả bài sau 3–5 ngày','Sửa 3 lần'],coc:899000,tra:true,
+  mixing:{ds:['Không cần đến phòng thu, gửi file online','Gửi demo ngày thứ 3, trả bài sau 3–5 ngày','Bảo hành sửa 3 lần'],coc:899000,tra:true,
     hd:['Tạo 1 thư mục Google Drive, đặt tên theo nghệ danh + tên bài','Vocal: mỗi track 1 file WAV, xuất từ đầu bài (khớp với beat)','Beat: file WAV hoặc MP3 bản dùng để thu','Yêu cầu: ghi chú mong muốn + link bài tham khảo (nếu có)','Bật chia sẻ "Bất kỳ ai có đường liên kết", gửi link khi nhắn đặt lịch']},
-  beatcover:{ds:['Đánh lại beat từ YouTube hoặc beat dễ','Trả beat sau 3 ngày, sửa 3 lần'],coc:999000},
-  beatoriginal:{ds:['Beat sáng tác mới hoàn toàn, sáng tạo theo ý bạn','Hoặc đánh lại beat khó','Trả beat sau 3 ngày, sửa 3 lần'],coc:999000}
+  beatcover:{ds:['Đánh lại beat từ YouTube hoặc beat dễ','Gửi demo đầu tiên sau 3 ngày','Sửa 3 lần'],coc:999000,beat:true},
+  beatoriginal:{ds:['Beat sáng tác mới hoàn toàn, sáng tạo theo ý bạn','Hoặc đánh lại beat khó','Gửi demo đầu tiên sau 3 ngày','Sửa 3 lần'],coc:1499000,beat:true}
 };
 /* Gói doanh nghiệp: cùng gói với cưới nhưng tên và mô tả riêng */
 const DN = {
@@ -292,9 +308,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const khongDau=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
 const HANG={
   member:{ten:'Thành viên',tu:'0đ',ql:['Voucher quay lại theo từng gói','Lên video kênh VCL, có tag bạn']},
-  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm, làm beat','Tặng Artwork (trị giá 500.000đ) khi book combo thu âm + làm beat + phát hành']},
-  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm, làm beat','Collab IG, TikTok, Facebook của VCL','Tặng MV lyric (trị giá 1.500.000đ) khi book combo phát hành + beat']},
-  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm, làm beat','Tặng MV lyric (trị giá 1.500.000đ) + Artwork (trị giá 500.000đ) khi book combo thu âm + làm beat','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất']}
+  boket:{ten:'Bồ Kết',tu:'1.999.000đ',g:5,ql:['Giảm 5% dịch vụ thu âm, làm beat','Tặng Artwork (trị giá 500.000đ) khi book combo Phát hành + Beat Original']},
+  chimung:{ten:'Chim Ưng',tu:'9.999.000đ',g:10,ql:['Giảm 10% dịch vụ thu âm, làm beat','Collab IG, TikTok, Facebook của VCL','Tặng MV lyric (trị giá 1.500.000đ) khi book combo Phát hành + Beat Original']},
+  bangdinh:{ten:'Băng Dính',tu:'19.999.000đ',g:15,ql:['Giảm 15% dịch vụ thu âm, làm beat','Tặng MV lyric (trị giá 1.500.000đ) + Artwork (trị giá 500.000đ) khi book combo Phát hành + Beat Original','Demo mix trong 48h, miễn phí hậu kỳ','Ưu tiên lịch cao nhất']}
 };
 const liQL=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 const lop=h=>{h=khongDau(h);return h.startsWith('bang dinh')?'t-bangdinh':h.startsWith('chim ung')?'t-chimung':h.startsWith('bo ket')?'t-boket':'t-member'};
@@ -338,20 +354,38 @@ function veGia(id){
   $('bTuVan').href = PAGE+'?text='+encodeURIComponent(`Mình cần tư vấn thêm về ${nh.ten.toLowerCase()}.`);
 }
 
+const TRONG_APP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|MESSENGER|Instagram/i.test(navigator.userAgent);
+const PAGE_ID='880999968427418';
 function moGoi(ma){
   const g=GOI_MO[ma]; if(!g) return; const ct=CHI_TIET[ma]||{ds:[g.moTa]};
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
   let msg=g.msg; if(ma==='mixing') msg=msg.replace('VCL xếp lịch giúp mình nhé!','Link Drive file của mình: ');
   $('gTen').textContent=g.ten;
-  $('gGia').innerHTML=`<span class="now">${tien(g.moi)}</span>${g.pct?`<span class="old">${tien(g.gia)}</span><span class="tag2">${g.qua?'Quà mở thẻ ':''}-${g.pct}%</span>`:''}`;
+  $('gGia').innerHTML=`<span class="now">${tien(g.moi)}</span>${g.pct?`<span class="old">${tien(g.gia)}</span>`:''}`;
+  $('gTag').innerHTML=g.pct?`<span class="tag2">${g.qua?'Quà mở thẻ · ':''}Giảm ${g.pct}%</span>`:'';
   $('gDs').innerHTML=li(ct.ds);
+  if(ct.qua){
+    const tong=ct.qua.reduce((t,q)=>t+q[1],0);
+    $('gQua').innerHTML=`<h3>Quà tặng kèm</h3><ul class="gqua">${ct.qua.map(q=>`<li><span>${esc(q[0])}</span><b>${tien(q[1])}</b></li>`).join('')}</ul>${ct.qua.length>1?`<p class="gtong">Tổng quà trị giá <b>${tien(tong)}</b></p>`:''}`;
+  } else $('gQua').innerHTML='';
   $('gHd').innerHTML=ct.hd?`<h3>Gửi file cho VCL</h3><ol>${li(ct.hd)}</ol>`:'';
-  $('gCoc').textContent=ct.coc?(ct.tra?`Thanh toán ${tien(ct.coc)} khi đặt.`:`Cọc ${tien(ct.coc)} khi đặt lịch, phần còn lại trả sau buổi thu.`):'';
-  $('gDat').href=PAGE+'?text='+encodeURIComponent(msg);
+  $('gCoc').textContent=!ct.coc?'':ct.tra?`Thanh toán ${tien(ct.coc)} khi đặt.`:ct.beat?`Cọc trước ${tien(ct.coc)}, phần còn lại trả sau khi nghe demo đầu tiên.`:`Cọc ${tien(ct.coc)} khi đặt lịch, phần còn lại trả sau buổi thu.`;
+  $('gDat').href=PAGE+'?text='+encodeURIComponent(msg); $('gDat').dataset.msg=msg;
   $('gDat').textContent=ma==='mixing'?'Đặt mixing, gửi link Drive':'Đặt lịch ngay';
-  $('goi').classList.remove('hide'); $('gDat').focus();
+  $('gNote').classList.add('hide');
+  $('goi').classList.remove('hide'); document.body.style.overflow='hidden'; $('goi').querySelector('.gbox').scrollTop=0;
 }
-function dongGoi(){$('goi').classList.add('hide')}
+/* Trong trình duyệt của Messenger/Facebook/Instagram, link m.me không tự mở app: copy tin nhắn, thử mở thẳng app, rồi hướng dẫn quay lại chat */
+$('gDat').addEventListener('click',e=>{
+  if(!TRONG_APP) return;
+  e.preventDefault();
+  const msg=$('gDat').dataset.msg||'';
+  try{navigator.clipboard&&navigator.clipboard.writeText(msg)}catch(x){}
+  $('gNote').innerHTML='Đã copy tin nhắn đặt lịch. Bấm <b>X</b> hoặc <b>Xong</b> ở góc trên để quay lại chat với VCL, rồi dán và gửi.';
+  $('gNote').classList.remove('hide');
+  location.href='fb-messenger://user-thread/'+PAGE_ID;
+});
+function dongGoi(){$('goi').classList.add('hide');document.body.style.overflow=''}
 
 /* ---------- Tra thẻ ---------- */
 $('f').onsubmit = async e=>{
@@ -375,7 +409,7 @@ function hienThe(t){
   if(t.qua){
     $('theAnh').className='vcard t-qua';
     $('aHang').innerHTML = 'Quà mở thẻ<br><small>GIẢM 15% ĐƠN ĐẦU</small>';
-    $('aQuyen').innerHTML = liQL(['Giảm 15% đơn đầu tiên (gói thu từ 849k, làm beat)','Tặng Artwork, trị giá 500.000đ','Tặng MV lyric, trị giá 1.500.000đ','Áp dụng quà tặng khi book combo thu âm + làm beat'].concat(hk==='member'?[]:H.ql.slice(0,1)));
+    $('aQuyen').innerHTML = liQL(['Giảm 15% đơn đầu tiên (gói thu từ 849k, làm beat)','Tặng Artwork, trị giá 500.000đ','Tặng MV lyric, trị giá 1.500.000đ','Quà tặng áp dụng khi book combo Phát hành + Beat Original'].concat(hk==='member'?[]:H.ql.slice(0,1)));
   } else {
     $('theAnh').className='vcard '+lop(t.hangAD);
     $('aHang').innerHTML = esc(t.hangAD)+'<br>'+(t.giam?`<small>GIẢM ${t.giam}%</small>`:'<small>MEMBER</small>');
